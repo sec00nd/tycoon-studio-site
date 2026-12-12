@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tycoon Stüdyosu | Tek oyun: İskele Kasabası</title>
+<meta name="description" content="Tycoon Stüdyosu: yapay zeka ajan ekibiyle geliştirilen tek oyunumuz, şehir kurma oyunu İskele Kasabası. Karakol ve asayiş (polis) mekaniği aynı oyuna katılacak (planlanan).">
+<meta name="claude:search" content="Oyun stüdyosu sitesi: İskele Kasabası (tek oyun: şehir kurma, geliştirmede, oynanabilir önizleme; Asayiş planlanan), gelişim günlüğü, 3B ve 2B sanal ofis, organizasyon şeması, ilerleme ve KPI. Koyu tema, turkuaz ve turuncu vurgu.">
+<style>
+:root{--bg:#0b0f14;--bg2:#10161d;--card:#141c25;--line:#ffffff1a;--ink:#eaf0f5;--mute:#a1afbc;--acc:#26d0c4;--warm:#ff9f43;--ok:#5fd38d;--busy:#ff9f43;--idle:#8696a5;--r:18px;--nav:68px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--acc)}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#04201d;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,40px)}
+/* nav */
+header.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.nav.solid{background:#0b0f14ee;backdrop-filter:blur(12px);border-color:var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:18px;margin-right:auto}
+.brand svg{width:30px;height:30px}
+.menu{display:flex;gap:26px}
+.menu a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:6px 0;border-bottom:2px solid transparent;opacity:.82}
+.menu a:hover,.menu a.on{opacity:1;border-color:var(--acc)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.collage{position:absolute;inset:-10% -5%;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transform:rotate(-6deg) scale(1.15);opacity:.85}
+.col{display:flex;flex-direction:column;gap:22px;animation:drift 70s linear infinite}
+.col:nth-child(2){animation-duration:95s;animation-direction:reverse}
+.col:nth-child(3){animation-duration:80s}
+.col img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;border:1px solid var(--line)}
+@keyframes drift{to{transform:translateY(-50%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 500px at 15% 55%,#0b0f14ee 15%,#0b0f1488 55%,#0b0f1433),linear-gradient(180deg,#0b0f1499,transparent 30%,#0b0f14 100%)}
+.hero .in{padding:calc(var(--nav) + 40px) 0 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.eyebrow i{width:34px;height:2px;background:var(--acc)}
+.hero h1{font-size:clamp(46px,9.5vw,132px);line-height:.95;letter-spacing:-.035em;margin:18px 0 24px;font-weight:900;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.sub{font-size:clamp(18px,2vw,23px);color:#c9d5df;max-width:36em;margin:0 0 34px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;min-height:48px}
+.btn.p{background:var(--acc);color:#04201d}.btn.p:hover{transform:translateY(-3px);box-shadow:0 10px 30px #26d0c455}
+.btn.s{border-color:#ffffff55;color:var(--ink)}.btn.s:hover{border-color:var(--warm);color:var(--warm);transform:translateY(-3px)}
+.heronote{margin-top:34px;font-size:13px;color:var(--mute);max-width:46em}
+.scrollcue{position:absolute;bottom:22px;left:50%;translate:-50% 0;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+/* sections */
+section{padding:clamp(72px,11vw,150px) 0;position:relative}
+section.alt{background:var(--bg2)}
+.kicker{color:var(--warm);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(34px,5.6vw,76px);line-height:1;letter-spacing:-.03em;margin:12px 0 18px;font-weight:900}
+.lead{color:var(--mute);font-size:clamp(17px,1.5vw,20px);max-width:44em;margin:0 0 44px}
+/* badges */
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid var(--line);background:#ffffff0a}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--idle)}
+.badge.t{border-color:#26d0c466;color:var(--acc)}.badge.t::before{background:var(--acc)}
+.badge.w{border-color:#ff9f4366;color:var(--warm)}.badge.w::before{background:var(--warm)}
+.badge.g::before{background:var(--ok)}
+/* featured game */
+.feature{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,70px);align-items:center;margin-bottom:56px}
+.feature h3{font-size:clamp(28px,3.4vw,46px);margin:10px 0 14px;line-height:1.05;letter-spacing:-.02em}
+.feature p{color:#c3cfda}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+.counter{border-left:3px solid var(--acc);padding:4px 0 4px 14px}
+.counter b{display:block;font-size:clamp(28px,3.4vw,44px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.counter span{font-size:13px;color:var(--mute)}
+.fine{font-size:12.5px;color:var(--mute);line-height:1.5}
+.hero-shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px #000a;cursor:zoom-in;padding:0;background:none;display:block;width:100%}
+.hero-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
+.hero-shot:hover img{transform:scale(1.04)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:64px}
+.gal button{position:relative;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;color:var(--ink);text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s}
+.gal button:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 18px 40px #0009}
+.gal img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.gal span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:13.5px;font-weight:600;background:linear-gradient(transparent,#0b0f14ee)}
+/* strips */
+.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:56px}
+.strip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
+.strip:hover{transform:translateY(-6px);border-color:#26d0c477}
+.strip .n{font-size:13px;font-weight:800;color:var(--acc);letter-spacing:.1em}
+.strip h4{margin:6px 0 8px;font-size:22px}
+.strip p{margin:0;color:var(--mute);font-size:15px}
+.strip.plan{border-style:dashed;border-color:#ff9f4377;background:#ff9f430a}.strip.plan .n{color:var(--warm)}
+.honest{border:1px dashed #ff9f4388;border-radius:var(--r);padding:20px 24px;background:#ff9f430c;color:#d9c4a8;font-size:14px}
+.honest b{color:var(--warm)}
+/* second game */
+/* news */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-7px);border-color:#26d0c477;box-shadow:0 20px 44px #0008}
+.card time{font-size:12.5px;color:var(--mute);font-weight:600}
+.card h3{margin:0;font-size:20px;line-height:1.25}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.card.o .tag{color:var(--warm)}
+/* studio */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:12px 20px;border-radius:99px;font:600 15px system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s;min-height:44px}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-selected=true]{background:var(--acc);color:#04201d;border-color:var(--acc)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel h3{margin:0 0 10px;font-size:18px}
+.office{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.room{background:#18222d;border:3px solid #2a3b4c;border-radius:14px;padding:14px;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:24px 24px}
+.room.hobby{border-color:#3d6b52;background-color:#122019}
+.room h4{margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.room .d{font-size:13px;color:var(--mute);margin:0 0 10px}
+.desk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:11px;margin-bottom:8px}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#06101a;flex:none;position:relative}
+.dot{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--card)}
+.s-ok{background:var(--ok)}.s-busy{background:var(--busy)}.s-idle{background:var(--idle)}.s-plan{background:transparent;border:2px dashed var(--acc)!important}
+.desk b{display:block}.desk small{color:var(--mute);display:block}.desk .t{margin-top:3px;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chip{background:#ffffff14;border-radius:99px;padding:3px 10px;font-size:12.5px}
+.note{color:var(--mute);font-size:13.5px;margin-top:14px}
+.org-top{text-align:center;margin-bottom:8px}.org-top .av{margin:auto}
+.org-top small{display:block;color:var(--mute);font-size:13px}
+.vline{height:18px;border-left:2px solid var(--idle);width:0;margin:6px auto}
+.sp{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:#06101a;margin-left:6px;vertical-align:1px}
+.sp.ok{background:var(--ok)}.sp.busy{background:var(--busy)}.sp.idle{background:var(--idle)}.sp.plan{background:none;border:1px dashed var(--acc);color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:14px}
+iframe.three{width:100%;height:80vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#0f1a2e}
+canvas#cv{width:100%;border-radius:14px;background:#0d151f;display:block;border:1px solid var(--line)}
+/* progress */
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:26px}
+.bigc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.bigc b{display:block;font-size:clamp(38px,4.6vw,64px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums;color:var(--acc)}
+.bigc.w b{color:var(--warm)}
+.bigc>span{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+.meter{height:14px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:14px 0 6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#6ff0e5);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.method{background:var(--card);border-left:4px solid var(--warm);padding:16px 20px;border-radius:0 12px 12px 0;font-size:14.5px;color:#c3cfda;margin:0 0 26px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px}
+.est{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:6px;background:#ff9f4322;color:var(--warm);margin-right:6px}
+/* footer */
+footer{padding:64px 0 54px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:#080b0f}
+footer .fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+footer h5{margin:0 0 10px;color:var(--ink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+footer a{color:var(--mute);display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--acc)}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;max-width:70em}
+/* lightbox */
+#lb{position:fixed;inset:0;background:#05080cf2;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+#lb.open{display:flex}
+#lb img{max-width:min(94vw,1300px);max-height:78vh;border-radius:12px;border:1px solid var(--line);cursor:zoom-out}
+#lb p{margin:0;color:var(--ink);font-weight:600;text-align:center}
+#lb .ctl{display:flex;gap:10px}
+#lb button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;min-width:48px;height:48px;font-size:18px;cursor:pointer;padding:0 18px}
+#lb button:hover{border-color:var(--acc)}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media(max-width:1000px){
+.feature{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}footer .fg{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+.burger{display:block}
+.menu{position:fixed;top:var(--nav);left:0;right:0;background:#0b0f14f7;flex-direction:column;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);display:none}
+.menu.open{display:flex}.menu a{padding:15px 0;border-bottom:1px solid var(--line);font-size:18px}
+.collage{grid-template-columns:repeat(2,1fr)}.col:nth-child(3){display:none}
+.counters{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){body{font-size:16px}.gal{grid-template-columns:1fr 1fr;gap:10px}.gal span{font-size:12px;padding:20px 8px 8px}.btn{width:100%;justify-content:center}.counters{gap:6px}.counter{padding-left:10px}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;transition:none}.meter i{transition:none}*{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#oyunlar">İçeriğe geç</a>
+<header class="nav" id="nav"><div class="wrap">
+<a class="brand" href="#top" aria-label="Tycoon Stüdyosu, başa dön"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="#26d0c4" stroke-width="2.4"/><path d="M8 22V12l8-5 8 5v10" fill="none" stroke="#26d0c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 22v-6h8v6" fill="#ff9f43"/></svg>Tycoon Stüdyosu</a>
+<nav class="menu" id="menu" aria-label="Ana menü"><a href="#oyunlar">Oyun</a><a href="#gelisim">Gelişim</a><a href="#haberler">Haberler</a><a href="#studyo">Stüdyo</a><a href="#ekip">Ekip</a><a href="#ilerleme">İlerleme</a></nav>
+<button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">☰</button>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero" style="padding:0"><div class="collage" id="collage" aria-hidden="true">
+<div class="col"><img src="is-sehir.png" alt=""><img src="is-yakin.png" alt=""><img src="is-trafik.png" alt=""><img src="is-hizmet.png" alt=""><img src="is-sehir.png" alt=""><img src="is-yakin.png" alt=""><img src="is-trafik.png" alt=""><img src="is-hizmet.png" alt=""></div>
+<div class="col"><img src="is-mutluluk.png" alt=""><img src="is-yollar.png" alt=""><img src="is-butce.png" alt=""><img src="is-bolgeler.png" alt=""><img src="is-mutluluk.png" alt=""><img src="is-yollar.png" alt=""><img src="is-butce.png" alt=""><img src="is-bolgeler.png" alt=""></div>
+<div class="col"><img src="is-ihale.png" alt=""><img src="is-hizmet.png" alt=""><img src="is-sehir.png" alt=""><img src="is-trafik.png" alt=""><img src="is-ihale.png" alt=""><img src="is-hizmet.png" alt=""><img src="is-sehir.png" alt=""><img src="is-trafik.png" alt=""></div>
+</div>
+<div class="wrap"><div class="in">
+<span class="eyebrow"><i></i>Bağımsız oyun stüdyosu</span>
+<h1>Bir şehir <em>kurar</em>, tek oyun yaparız.</h1>
+<p class="sub">Yol çiz, bölge boya, hizmet kur, bütçeyi dengele. Tek oyunumuz İskele Kasabası, şehir kurma türünde ve şu an geliştirmede; karakol ve asayiş (polis) de bu oyunun içinde olacak (planlanan). Onu yapan ekibin tamamı yapay zeka ajanlarından oluşuyor.</p>
+<div class="btns"><a class="btn p" href="#oyunlar">Oyuna göz at</a><a class="btn s" href="#studyo">Stüdyoyu gez</a><a class="btn s" href="#ilerleme">İlerlemeyi gör</a></div>
+<p class="heronote">Durum: geliştirmede. Henüz bir insan oyunu oynamadı, telefonda denenmedi. Bu sayfadaki sayılar depodaki kayıtlardan alınmıştır.</p>
+</div></div><div class="scrollcue" aria-hidden="true">Kaydır</div></section>
+
+<section id="oyunlar"><div class="wrap">
+<div class="kicker rv">Tek oyun</div>
+<h2 class="rv">İskele Kasabası</h2>
+<div class="feature">
+<div class="rv"><div class="badges"><span class="badge w">Geliştirmede</span><span class="badge t">Oynanabilir önizleme (Windows)</span><span class="badge">Telefonda denenmedi</span></div>
+<h3>Küçük bir iskelede başla, şehre dönüştür.</h3>
+<p>Şehir kurma ve müteahhitlik bir arada: yolları çizersin, yola bitişik bölgeyi konut, ticaret ya da sanayi olarak boyarsın, binalar kendiliğinden yükselir. Bütçeni yönetir, hizmetleri kurar, trafiği izler, kendi parsellerinde inşaat yapıp ihale ve müşteri siparişlerini alırsın.</p>
+<div class="counters" id="gcount">
+<div class="counter"><b data-count="7">0</b><span>kilometre taşı bitti</span></div>
+<div class="counter"><b data-count="339">0</b><span>birim testi geçti</span></div>
+<div class="counter"><b data-count="30">0</b><span>oyun içi test geçti</span></div></div>
+<p class="fine">Sayılar ProjectManagement/kpi.md, 12 Aralık 2026. Hiçbir kilometre taşı bir insan tarafından oynanmadı. Ekonomi dengesi yer tutucudur.</p></div>
+<div class="rv d1"><button class="hero-shot" data-i="7" aria-label="Ekran görüntüsünü büyüt: şehir genel görünümü"><img src="is-sehir.png" alt="İskele Kasabası: yollar, konut ve ticaret bölgeleri ile alt araç çubuğu" width="1101" height="506"></button><p class="fine" style="margin-top:10px">Gerçek Unity ekran görüntüsü, geliştirme sürümü (Cities tarzı dönüşüm, 12 Aralık).</p></div>
+</div>
+
+<div class="gal" id="gal">
+<button data-i="0"><img src="is-yollar.png" alt="Yol çizimi" loading="lazy"><span>Yol: sokak, cadde, bulvar</span></button>
+<button data-i="1"><img src="is-bolgeler.png" alt="Bölge boyama" loading="lazy"><span>Bölge: konut, ticaret, sanayi</span></button>
+<button data-i="2"><img src="is-yakin.png" alt="Yakın görünüm" loading="lazy"><span>Yakın plan: konut ve ticaret</span></button>
+<button data-i="3"><img src="is-hizmet.png" alt="Hizmet binaları" loading="lazy"><span>Hizmet binaları</span></button>
+<button data-i="4"><img src="is-butce.png" alt="Bütçe paneli" loading="lazy"><span>Belediye bütçesi</span></button>
+<button data-i="5"><img src="is-trafik.png" alt="Trafik katmanı" loading="lazy"><span>Trafik katmanı</span></button>
+<button data-i="6"><img src="is-mutluluk.png" alt="Mutluluk katmanı" loading="lazy"><span>Mutluluk katmanı</span></button>
+<button data-i="8"><img src="is-ihale.png" alt="Siparişler ve ihaleler paneli" loading="lazy"><span>Müteahhit: siparişler ve ihaleler</span></button>
+</div>
+
+<div class="strips">
+<div class="strip rv"><div class="n">K1</div><h4>Yol</h4><p>Izgara üstünde yol çizimi, yol ağı ve yol bulma. Bulvar sonraki aşamada açılır.</p></div>
+<div class="strip rv d1"><div class="n">K2</div><h4>Bölge</h4><p>Konut, ticaret ve sanayi talebi göstergeleri; yola bitişik zemini boya, bina büyüsün.</p></div>
+<div class="strip rv d2"><div class="n">K3</div><h4>Hizmet</h4><p>Elektrik, su, atık, güvenlik, sağlık, okul ve park; kapsama ve mutluluk etkisi.</p></div>
+<div class="strip rv"><div class="n">K4</div><h4>Bütçe</h4><p>Gelir, vergi ve bakım gideri. Para biterse iflas durumu vardır.</p></div>
+<div class="strip rv d1"><div class="n">K5</div><h4>Trafik</h4><p>Araçlar yolda görünür, trafik katmanı ve sıkışıklık uyarısı vardır.</p></div>
+<div class="strip rv d2"><div class="n">K6</div><h4>Müteahhit</h4><p>Parsel, inşaat, sat ya da kirala; belediye ihaleleri ve müşteri siparişleri.</p></div>
+<div class="strip rv"><div class="n">K7</div><h4>Kayıt</h4><p>Yeni kayıt biçimi ve eski kayıtların yeni biçime göçü.</p></div>
+<div class="strip plan rv d1"><div class="n">K11 · PLANLANAN</div><h4>Asayiş</h4><p>Karakol, suç ve güvenlik oranı, devriye kapsamı ve polis kadrosu şehrin içinde bir sistem olacak. Henüz yazılmadı; bekliyor.</p></div>
+</div>
+<p class="honest rv"><b>Dürüst not.</b> Bu bölümdeki her şey geliştirme sürümüdür. Görseller yer tutucu stildedir (görsel kimlik işi K10'da bekliyor), ses yoktur (K10b bekliyor), Android sürümü denenmedi (K8 ve K9 sürüyor veya bekliyor), Asayiş sistemi henüz yazılmadı (K11 bekliyor). Hiçbir insan oyunu oynamadı; denge ölçümü kısmidir.</p>
+
+</div></section>
+
+<section id="gelisim" class="alt"><div class="wrap">
+<div class="kicker rv">Gelişim</div>
+<h2 class="rv">Her adım ölçülür.</h2>
+<p class="lead rv">Bir kilometre taşı "bitti" sayılmak için çekirdek ve Unity kodunun yazılması, testlerin geçmesi, ekran görüntüsüyle gözle kontrol ve develop'a birleşme gerekir. Aşağıdaki kartlar bu aşamaların kaydıdır.</p>
+<div class="counters" style="max-width:760px">
+<div class="counter rv"><b data-count="7">0</b><span>bitti (toplam 12)</span></div>
+<div class="counter rv d1"><b data-count="8">0</b><span>dil, anahtarlar eşit</span></div>
+<div class="counter rv d2"><b data-count="0">0</b><span>insan oynama ve telefon denemesi</span></div></div>
+<p class="fine rv">Diller yapay çeviridir, gözden geçirilmedi. 562 üzeri anahtar her dilde eşit.</p>
+</div></section>
+
+<section id="haberler"><div class="wrap">
+<div class="kicker rv">Gelişim günlüğü</div>
+<h2 class="rv">Haberler</h2>
+<p class="lead rv">12 Aralık 2026 gününün kilometre taşları ve araç değerlendirmeleri. PR numaraları depodan alınmıştır.</p>
+<div class="news" id="news"></div>
+</div></section>
+
+<section id="studyo" class="alt"><div class="wrap">
+<div class="kicker rv">Stüdyo</div>
+<h2 class="rv">Ofisimize hoş geldin.</h2>
+<p class="lead rv">Kurgusal bir ofis: ekip üyeleri yapay zeka ajanlarıdır. Çalışma durumları gerçek işlere dayanır; hobi köşeleri ve etkinlikleri stüdyonun eğlenceli, kurgusal yanıdır.</p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Stüdyo görünümleri"></div><div id="view" role="tabpanel"></div>
+</div></section>
+
+<section id="ekip"><div class="wrap">
+<div class="kicker rv">Ekip</div>
+<h2 class="rv">Organizasyon</h2>
+<p class="lead rv">24 ajan tanımı: çalışanlar ve planlananlar ayrı gösterilir. Durum, 12 Aralık itibarıyla depodaki PR ve KPI kayıtlarına dayanır.</p>
+<div id="org"></div>
+</div></section>
+
+<section id="ilerleme" class="alt"><div class="wrap">
+<div class="kicker rv">İlerleme</div>
+<h2 class="rv">Sayılarla durum.</h2>
+<p class="lead rv">Kaynak: ProjectManagement/kpi.md, güncelleme 12 Aralık 2026 16:30 UTC.</p>
+<div class="big">
+<div class="bigc rv"><b><span data-count="58">0</span>%</b><span>kilometre taşı: 7 / 12 bitti</span><div class="meter"><i data-w="58"></i></div></div>
+<div class="bigc rv d1"><b data-count="339">0</b><span>birim testi (EditMode) geçti, 0 düşen</span></div>
+<div class="bigc rv d2"><b data-count="30">0</b><span>oyun içi test (PlayMode) geçti, 0 düşen</span></div>
+<div class="bigc w rv d3"><b data-count="0">0</b><span>insan oynama ve telefonda deneme</span></div>
+</div>
+<p class="method rv"><b>Yöntem:</b> yüzde = bitmiş kilometre taşı / toplam kilometre taşı (adet sayımı, iş yükü ağırlıklı değil). "Bitti" = Core ve Unity tarafı yazıldı, EditMode ve PlayMode testleri Unity'de geçti, ekran görüntüsüyle gözle kontrol edildi, develop'a birleşti.</p>
+<div class="panel tw rv"><h3>Aşama bazlı</h3>
+<table><tr><th>Aşama</th><th>Durum</th><th>Tamamlanma</th></tr>
+<tr><td>Çekirdek şehir simülasyonu (K1-K7: yol, bölge, hizmet, bütçe, trafik, müteahhit, kayıt)</td><td>bitti, dengesi yer tutucu</td><td>7/7 = %100 (yazım); denge ölçümü kısmi</td></tr>
+<tr><td>Mobil arayüz ve dokunma (K8)</td><td>çalışıyor</td><td>0/1 = %0</td></tr>
+<tr><td>Android performans (K9)</td><td>bekliyor (trafik en kötü durumda 90 ms ölçüldü)</td><td>0/1 = %0</td></tr>
+<tr><td>Görsel kimlik (K10)</td><td>bekliyor</td><td>0/1 = %0</td></tr>
+<tr><td>Ses (K10b)</td><td>bekliyor</td><td>0/1 = %0</td></tr>
+<tr><td>Asayiş (K11: karakol, suç ve güvenlik oranı, devriye kapsamı)</td><td>bekliyor (planlanan, henüz yazılmadı)</td><td>0/1 = %0</td></tr>
+<tr><td>Yayın hazırlığı</td><td>kontrol listesi var; mağaza, hesap, sunucu ve satın alma sahibin onayını bekler</td><td>ölçülmedi</td></tr></table></div>
+<div class="panel rv" style="margin-top:16px"><h3>Tarihler</h3><p style="margin:0;color:#c3cfda"><span class="est">TAHMİN</span>Ölçülen hız: K4-K7 her biri yaklaşık 25-35 dakika (tek ajan, sınır boşken). Kalan 4 taş için tahmin: K8 12 Aralık gece, K9 12-13 Aralık, K10 ve K10b 13-14 Aralık (görsel işler tekrar gerektirir, belirsiz). Sahibin son tarihi yok. Sınır dolması ve düzeltme turları bunu uzatır. Bunlar söz değil, ölçüm bazlı tahmindir.</p></div>
+<div class="panel tw rv" style="margin-top:16px"><h3>Ajan bazlı (ölçülen PR ve token)</h3>
+<table><tr><th>Ajan</th><th>İş</th><th>Çıktı</th><th>Ölçülen token</th></tr>
+<tr><td>Ece</td><td>Cities tasarım ve mimari</td><td>PR 41</td><td>~164 bin</td></tr>
+<tr><td>Bora</td><td>K1 Core, K5 trafik (Mert ile)</td><td>PR 42, 51</td><td>~124 bin, ~243 bin</td></tr>
+<tr><td>Defne</td><td>K1 Unity</td><td>PR 43</td><td>~142 bin</td></tr>
+<tr><td>Gizem</td><td>K1 QA</td><td>2 inceleme, 0 engelleyici</td><td>~111 bin</td></tr>
+<tr><td>Levent</td><td>K2 Core, K3 (Mert ile)</td><td>PR 45, 49</td><td>~128 bin, ~218 bin</td></tr>
+<tr><td>Mert</td><td>K1-K7 Unity testi, entegrasyon</td><td>PR 44, 47, 48, 50-53</td><td>birlikte raporlandı</td></tr>
+<tr><td>Nazlı</td><td>K4 bütçe</td><td>PR 50</td><td>~297 bin</td></tr>
+<tr><td>Oya</td><td>K6 müteahhit</td><td>PR 52</td><td>~273 bin</td></tr>
+<tr><td>Kerem</td><td>K7 kayıt</td><td>PR 53</td><td>~236 bin</td></tr>
+<tr><td>Ada</td><td>token tasarrufu, araç kurulumu</td><td>PR 46, çalışıyor</td><td>~108 bin</td></tr>
+<tr><td>Cem</td><td>araç değerlendirme</td><td>PR 54</td><td>~83 bin</td></tr></table>
+<p class="fine" style="margin-top:12px">Ajan KPI'ları: birleşen PR (hedef: her dilim 1 PR), geçen test (hedef %100, eşik gevşetme yok), engelleyici QA bulgusu (hedef 0), token (kilometre taşı başına ~120-300 bin, hedef düşürmek). Ölçülmeyen: kalite puanı, oynanabilirlik. Kaynak: alt ajan raporları.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="fg">
+<div><div class="brand" style="margin-bottom:12px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="#26d0c4" stroke-width="2.4"/><path d="M8 22V12l8-5 8 5v10" fill="none" stroke="#26d0c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 22v-6h8v6" fill="#ff9f43"/></svg>Tycoon Stüdyosu</div>Şehir kurma oyunu İskele Kasabası. Geliştirmede.</div>
+<div><h5>Sayfa</h5><a href="#oyunlar">Oyun</a><a href="#gelisim">Gelişim</a><a href="#haberler">Haberler</a></div>
+<div><h5>Stüdyo</h5><a href="#studyo">Sanal ofis</a><a href="#ekip">Ekip</a><a href="#ilerleme">İlerleme</a></div>
+</div>
+<p class="legal">Yasal not: Bu sayfadaki ekip üyeleri, ofis, hobi alanları ve etkinlikler kurgusaldır; ekip yapay zeka ajanlarından oluşur, gerçek çalışan değildir. Oyun geliştirme aşamasındadır, yayımlanmış bir ürün yoktur. Bu sayfa elle yenilenen bir anlık görüntüdür, canlı akış değildir. Tüm isimler, çizimler ve kod özgündür; varlık lisansları depoda ProjectManagement/VARLIK_LISANSLARI.md içinde tutulur.</p></div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü görüntüleyici"><img alt=""><p></p><div class="ctl"><button id="lbp" aria-label="Önceki">←</button><button id="lbc" aria-label="Kapat">Kapat ✕</button><button id="lbn" aria-label="Sonraki">→</button></div></div>
+
+<script>
+/* ---------- veri ---------- */
+const shots=[["is-yollar.png","Yol çizimi: sokak, cadde ve kilitli bulvar"],["is-bolgeler.png","Bölge boyama: konut, ticaret, sanayi"],["is-yakin.png","Yakın plan: konut ve ticaret binaları"],["is-hizmet.png","Hizmet binaları"],["is-butce.png","Belediye bütçesi paneli"],["is-trafik.png","Trafik katmanı"],["is-mutluluk.png","Mutluluk katmanı"],["is-sehir.png","Şehir genel görünümü, gün 302"],["is-ihale.png","Müteahhit: siparişler ve ihaleler paneli"]];
+const D="12 Aralık 2026";
+const news=[
+["K1 bitti: yol","Yol ızgarası, yol ağı ve yol bulma. Bora çekirdeği, Defne Unity tarafını yazdı; Gizem QA incelemesinde engelleyici bulgu çıkmadı.","PR 42, 43","Kilometre taşı"],
+["K2 bitti: bölge","Konut, ticaret ve sanayi bölgeleri ve talep göstergeleri. Levent çekirdeği yazdı.","PR 45","Kilometre taşı"],
+["K3 bitti: hizmet","Elektrik, su, atık, güvenlik, sağlık, okul ve park hizmetleri. Levent ve Mert birlikte tamamladı.","PR 49","Kilometre taşı"],
+["K4 bitti: bütçe","Belediye bütçesi: gelir, vergi ve bakım. Nazlı tasarladı ve yazdı.","PR 50","Kilometre taşı"],
+["K5 bitti: trafik","Araçlar, trafik katmanı ve sıkışıklık uyarısı. Bora ve Mert yaptı. En kötü durumda trafik 90 ms ölçüldü; Android performansı K9'da ele alınacak.","PR 51","Kilometre taşı"],
+["K6 bitti: müteahhit","Parsel, inşaat, sat veya kirala, belediye ihaleleri ve müşteri siparişleri. Oya tasarladı.","PR 52","Kilometre taşı"],
+["K7 bitti: kayıt","Yeni kayıt biçimi ve eski kayıtların göçü. Kerem yaptı.","PR 53","Kilometre taşı"],
+["Araç değerlendirmesi","Cem, geliştirme ve görsel araçların değerlendirmesini tamamladı.","PR 54","Araç"],
+["Token tasarrufu ve araç kurulumu","Ada token tasarrufu ve araç kurulumu üzerinde çalışıyor (çalışıyor, bitmedi).","PR 46","Araç"],
+["Cities tasarımı ve mimarisi","Ece İskele Kasabası'nın şehir kurma tasarımını ve mimarisini yazdı. Bu karar sahibin onayıyla alındı.","PR 41","Tasarım"],
+["Tek oyun: polis mekaniği İskele Kasabası'na katılıyor","Sahibin kararıyla ayrı bir polis oyunu yok. Karakol, suç ve asayiş (devriye kapsamı), polis kadrosu İskele Kasabası'nın içinde bir sistem olacak (K11 Asayiş). Planlanan: henüz yazılmadı.","Karar, planlanan","Karar"]];
+document.getElementById("news").innerHTML=news.map((n,i)=>`<article class="card rv d${i%3} ${n[3]!="Kilometre taşı"?"o":""}"><span class="tag">${n[3]}</span><time datetime="2026-12-12">${D}</time><h3>${n[0]}</h3><p>${n[1]}</p><small class="fine">${n[2]}</small></article>`).join("");
+
+/* ekip: durum ok=teslim var, busy=çalışıyor, idle=beklemede, plan=planlanan */
+const people=[
+{n:"Deniz",r:"Project Director",room:"toplanti",c:"#ffd166",s:"ok",g:"yon",t:"Plan, görev dağıtımı, PR birleştirme, KPI güncellemesi"},
+{n:"Mert",r:"Lead Unity Developer",room:"iskele",c:"#6bcB77",s:"busy",g:"yaz",t:"K1-K7 Unity testi ve entegrasyon; K8 mobil arayüz çalışıyor"},
+{n:"Selin",r:"UI/UX Designer",room:"iskele",c:"#f78fb3",s:"busy",g:"sanat",t:"Stüdyo sitesinin arayüzü"},
+{n:"Levent",r:"City Simulation Engineer",room:"karakol",c:"#9bdc7a",s:"ok",g:"yaz",t:"K2 bölge ve K3 hizmet simülasyonu"},
+{n:"Bora",r:"Road & Traffic Engineer",room:"karakol",c:"#7dc4ff",s:"ok",g:"yaz",t:"K1 yol, K5 trafik"},
+{n:"Ece",r:"Game Designer",room:"karakol",c:"#fdcb6e",s:"ok",g:"tas",t:"Cities tasarım ve mimari (PR 41)"},
+{n:"Aras",r:"Art Director",room:"sanat",c:"#a29bfe",s:"busy",g:"sanat",t:"Stüdyo sitesinin görsel yönü"},
+{n:"Ada",r:"Art & Tech Researcher",room:"sanat",c:"#81ecec",s:"busy",g:"tas",t:"Token tasarrufu, araç kurulumu (PR 46)"},
+{n:"Cem",r:"Game Design Researcher",room:"sanat",c:"#fab1a0",s:"ok",g:"tas",t:"Araç değerlendirmesi (PR 54)"},
+{n:"Tolga",r:"QA & Testing Engineer",room:"test",c:"#55efc4",s:"idle",g:"kal",t:"Test senaryoları, regresyon; sırada"},
+{n:"Gizem",r:"Balance & Exploit QA",room:"test",c:"#c8f7a6",s:"ok",g:"kal",t:"K1 QA: 2 inceleme, 0 engelleyici bulgu"},
+{n:"Zeynep",r:"Data Analyst",room:"test",c:"#b2bec3",s:"idle",g:"kal",t:"Analitik tasarımı yazıldı; sırada"},
+{n:"Kaan",r:"Backend & Multiplayer",room:"online",c:"#ff7675",s:"idle",g:"yaz",t:"Online ve ödeme planı; sunucu yok, sahip onayı bekler"},
+{n:"Pınar",r:"Monetization Specialist",room:"online",c:"#ffeaa7",s:"idle",g:"tas",t:"Para kazanma tasarımı; hesap yok"},
+{n:"Nazlı",r:"City Economy Designer",room:null,c:"#ffb88c",s:"ok",g:"tas",t:"K4 bütçe (PR 50)"},
+{n:"Oya",r:"Contractor Economy Designer",room:null,c:"#f0a8d8",s:"ok",g:"tas",t:"K6 müteahhit (PR 52)"},
+{n:"Kerem",r:"Save & Server Compatibility",room:null,c:"#9ad0ff",s:"ok",g:"yaz",t:"K7 kayıt (PR 53)"},
+{n:"Defne",r:"Procedural Terrain & Mesh Eng.",room:null,c:"#b6e3a0",s:"ok",g:"yaz",t:"K1 Unity (PR 43)"},
+{n:"Ilgaz",r:"Mobile Interaction Designer",room:null,c:"#d6b3ff",s:"plan",g:"sanat",t:"Dokunmatik yol çizme ve arayüz; planlanan"},
+{n:"Tuna",r:"Mobile Performance Engineer",room:null,c:"#a8e6cf",s:"plan",g:"yaz",t:"Android performans ölçümü (K9); planlanan"},
+{n:"Sena",r:"3D City Artist",room:null,c:"#ffd3a5",s:"plan",g:"sanat",t:"Şehir binaları, gece ışıkları (K10); planlanan"},
+{n:"Umut",r:"City Audio Designer",room:null,c:"#c3b1e1",s:"plan",g:"sanat",t:"Şehir sesleri (K10b); planlanan"},
+{n:"Selçuk",r:"Release Manager",room:null,c:"#b0c4de",s:"plan",g:"yon",t:"Yayın kontrol listesi ve sürüm düzeni; planlanan"},
+{n:"Aylin",r:"Narrative & Localization Writer",room:null,c:"#f5c6cb",s:"plan",g:"tas",t:"Metin ve 8 dilin çeviri gözden geçirmesi; planlanan"}];
+const stt={ok:"çalıştı, çıktı teslim",busy:"çalışıyor",idle:"beklemede",plan:"planlanan, henüz çalışmadı"};
+const rooms={toplanti:["Toplantı odası","Planlar ve günlük toplantılar"],iskele:["İskele masası","Unity ve arayüz"],karakol:["Şehir çekirdeği","Simülasyon, trafik, tasarım"],sanat:["Sanat ve araştırma","Görsel yön, araç araştırması"],test:["Test laboratuvarı","Mantık, denge, veri"],online:["Online ve gelir","Sunucu planı, gelir tasarımı"]};
+const hobby=[
+{t:"Oyun köşesi",d:"Retro konsol, masa tenisi",who:["Kaan","Ece","Mert"],e:"Cuma oyun akşamı"},
+{t:"Müzik odası",d:"Synth, gitar, kulaklıklar",who:["Aras","Umut"],e:"Pazar doğaçlama müzik saati"},
+{t:"Kitaplık ve bulmaca",d:"Kitap, satranç, bulmaca",who:["Deniz","Tolga","Cem"],e:"Aylık kitap takası"},
+{t:"Teras bahçesi",d:"Bitkiler, çay ocağı",who:["Ada","Pınar","Deniz"],e:"Sabah çay molası"},
+{t:"Spor köşesi",d:"Koşu bandı, yoga minderi",who:["Zeynep","Tuna","Gizem"],e:"Öğle yürüyüşü"},
+{t:"Atölye masası",d:"Seramik, çizim, fotoğraf",who:["Selin","Sena","Aras"],e:"Hafta sonu çizim yarışı"}];
+const pc=n=>people.find(p=>p.n==n);
+
+/* organizasyon */
+const groups=[["Tasarım ve araştırma","#fdcb6e","tas"],["Yazılım ve simülasyon","#6bcB77","yaz"],["Sanat, arayüz ve ses","#a29bfe","sanat"],["Kalite ve veri","#55efc4","kal"],["Yönetim ve yayın","#ffd166","yon"]];
+const card=p=>`<div class="desk" style="background:var(--bg2)"><div class="av" style="background:${p.c}">${p.n[0]}<span class="dot s-${p.s}" style="border-color:var(--bg2)"></span></div><div><b>${p.n}<span class="sp ${p.s}">${p.s=="ok"?"teslim":p.s=="busy"?"çalışıyor":p.s=="idle"?"beklemede":"planlanan"}</span></b><small>${p.r}</small><div class="t">${p.t}</div></div></div>`;
+document.getElementById("org").innerHTML=`<div class="org-top panel rv"><div class="av" style="background:#fff">E</div><b>Proje sahibi</b><small>Proje sahibi: kararlar, onaylar, para ve hesap işleri</small><div class="vline"></div><div class="av" style="background:#ffd166">D</div><b>Deniz</b><small>Project Director: plan, görev dağıtımı, PR birleştirme, rapor</small></div><div class="office" style="margin-top:14px">`
++groups.map(g=>`<div class="panel rv" style="border-top:4px solid ${g[1]}"><h3>${g[0]}</h3>${people.filter(p=>p.g==g[2]&&p.n!="Deniz").map(card).join("")}</div>`).join("")
++`<div class="panel rv" style="border-top:4px solid var(--warm)"><h3>Planlanan görev</h3><p style="font-size:14.5px;color:var(--mute);margin:0"><b>K11 Asayiş:</b> karakol, suç ve güvenlik oranı, devriye kapsamı, polis kadrosu. Aynı kadro yapacak; henüz atanmadı, yazılmadı.</p></div></div><div class="legend"><span><i class="dot s-ok" style="position:static;display:inline-block;vertical-align:middle"></i> çıktı teslim</span><span><i class="dot s-busy" style="position:static;display:inline-block;vertical-align:middle"></i> çalışıyor</span><span><i class="dot s-idle" style="position:static;display:inline-block;vertical-align:middle"></i> beklemede</span><span><i class="dot s-plan" style="position:static;display:inline-block;vertical-align:middle"></i> planlanan (henüz görev almadı)</span></div><p class="note">Şema depodaki ajan tanımlarına, PR ve KPI kayıtlarına dayanır (12 Aralık 2026). Ofis ve hobi görünümü kurgusaldır.</p>`;
+
+/* stüdyo sekmeleri */
+const tabs={
+"3B ofis":()=>`<iframe class="three" src="studio3d.html" title="3B sanal ofis"></iframe><p class="note">Fareyle döndür, kişilere tıkla. <a href="studio3d.html">Tam sayfa aç</a></p>`,
+"Canlı ofis":null,
+"Hobi alanları":()=>{let h='<div class="office">';hobby.forEach(x=>{h+=`<div class="room hobby"><h4>${x.t}</h4><p class="d">${x.d}</p><div class="chips">`+x.who.map(n=>`<span class="chip" style="background:${pc(n).c}33">${n}</span>`).join("")+`</div><p class="d" style="margin-top:10px">Etkinlik: ${x.e}</p></div>`});return h+'</div><p class="note">Hobi alanları ve etkinlikler kurgusaldır; ekibin gerçek çalışması çalışma odalarındaki durumlardır.</p>'}};
+let animId=0,animStop=false;
+function officeAnim(host){
+host.innerHTML='<canvas id="cv" width="960" height="600" role="img" aria-label="Animasyonlu üstten görünüm ofis"></canvas><div class="tabs" style="margin-top:12px"><button id="bMeet">Toplantı çağır</button><button id="bTour">Sinematik tur</button><button id="bReset">Genel görünüm</button></div><p class="note">Çalışan (turuncu) kişiler masasında kalır, diğerleri dolaşır ve hobi köşelerine gider. Hareketler kurgusaldır; durumlar depodaki kayıtlardan gelir.</p>';
+const cv=host.querySelector("#cv"),g=cv.getContext("2d");
+const R={toplanti:[20,20,300,170],iskele:[340,20,300,170],karakol:[660,20,280,170],sanat:[20,210,300,170],test:[340,210,300,170],online:[660,210,280,170]};
+const H=[[20,400,150,90,"Oyun köşesi"],[180,400,150,90,"Müzik odası"],[340,400,150,90,"Kitaplık"],[500,400,150,90,"Teras bahçesi"],[660,400,130,90,"Spor köşesi"],[800,400,140,90,"Atölye"]];
+const Rn={toplanti:"Toplantı",iskele:"İskele masası",karakol:"Şehir çekirdeği",sanat:"Sanat ve araştırma",test:"Test lab.",online:"Online ve gelir"};
+const cnt={};const ch=people.filter(p=>p.room).map(p=>{const r=R[p.room];cnt[p.room]=(cnt[p.room]||0);const i=cnt[p.room]++;const dx=r[0]+50+(i%3)*85,dy=r[1]+70+Math.floor(i/3)*60;return{p,desk:[dx,dy],x:dx,y:dy,tx:dx,ty:dy,t:p.t,phase:Math.random()*6,wait:Math.random()*3,mode:"desk"}});
+let cam={x:0,y:0,z:1,tx:0,ty:0,tz:1},tour=null,meet=0,last=performance.now(),nextMeet=performance.now()+20000;
+function target(c,mode,spot){c.mode=mode;c.tx=spot[0];c.ty=spot[1]}
+function plan(c,now){c.wait=4+Math.random()*7;
+ if(meet>now){const r=R.toplanti;const k=ch.indexOf(c);target(c,"meet",[r[0]+40+(k%6)*40,r[1]+60+Math.floor(k/6)*50]);c.t="Toplantıda: günlük durum";return}
+ if(c.p.s=="busy"){target(c,"desk",c.desk);c.t=c.p.t;return}
+ if(c.mode=="desk"&&Math.random()<.55){const h=H[Math.floor(Math.random()*H.length)];target(c,"hobby",[h[0]+30+Math.random()*(h[2]-60),h[1]+35+Math.random()*(h[3]-60)]);c.t="Mola: "+h[4];return}
+ target(c,"desk",c.desk);c.t=c.p.t}
+function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(now>nextMeet&&meet<now){meet=now+9000;nextMeet=now+45000;ch.forEach(c=>plan(c,now))}
+ ch.forEach(c=>{c.wait-=dt;if(c.wait<=0)plan(c,now);const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy);c.moving=d>2;if(d>2){const s=70*dt;c.x+=dx/d*Math.min(s,d);c.y+=dy/d*Math.min(s,d)}c.phase+=dt*(c.moving?9:2)});
+ if(tour){tour.t+=dt;const k=Math.min(Math.floor(tour.t/3),tour.s.length);if(k>=tour.s.length){tour=null;cam.tx=0;cam.ty=0;cam.tz=1}else{const r=tour.s[k];cam.tz=2.1;cam.tx=-(r[0]+r[2]/2)*2.1+480;cam.ty=-(r[1]+r[3]/2)*2.1+300}}
+ cam.x+=(cam.tx-cam.x)*dt*3;cam.y+=(cam.ty-cam.y)*dt*3;cam.z+=(cam.tz-cam.z)*dt*3;}
+function draw(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,960,600);g.setTransform(cam.z,0,0,cam.z,cam.x,cam.y);g.textAlign="left";
+ g.font="12px system-ui";
+ for(const k in R){const r=R[k];g.fillStyle="#18222d";g.fillRect(...r);g.strokeStyle="#2a3b4c";g.lineWidth=4;g.strokeRect(...r);g.fillStyle="#a1afbc";g.fillText(Rn[k].toUpperCase(),r[0]+10,r[1]+18);
+  if(k=="toplanti"){g.fillStyle="#223142";g.fillRect(r[0]+60,r[1]+70,180,50)}}
+ H.forEach(h=>{g.fillStyle="#122019";g.fillRect(h[0],h[1],h[2],h[3]);g.strokeStyle="#3d6b52";g.lineWidth=4;g.strokeRect(h[0],h[1],h[2],h[3]);g.fillStyle="#9fd4b0";g.fillText(h[4].toUpperCase(),h[0]+8,h[1]+16)});
+ ch.forEach(c=>{const d=c.desk;g.fillStyle="#2a3b4c";g.fillRect(d[0]-16,d[1]+16,32,12)});
+ [...ch].sort((a,b)=>a.y-b.y).forEach(c=>{const bob=Math.sin(c.phase)*(c.moving?3:1);g.fillStyle="#0006";g.beginPath();g.ellipse(c.x,c.y+14,11,4,0,0,7);g.fill();
+  g.fillStyle=c.p.c;g.beginPath();g.arc(c.x,c.y+bob,14,0,7);g.fill();g.fillStyle="#06101a";g.font="bold 13px system-ui";g.textAlign="center";g.fillText(c.p.n[0],c.x,c.y+bob+5);
+  g.fillStyle=c.p.s=="ok"?"#5fd38d":c.p.s=="busy"?"#ff9f43":"#8696a5";g.beginPath();g.arc(c.x+11,c.y+bob+10,4,0,7);g.fill();
+  g.font="11px system-ui";g.fillStyle="#eaf0f5";g.fillText(c.p.n,c.x,c.y+28);g.textAlign="left"});
+ ch.filter(c=>c.moving||c.mode!="desk").slice(0,3).forEach(c=>{const tx=c.t.length>34?c.t.slice(0,33)+"…":c.t;g.font="11px system-ui";const w=g.measureText(tx).width+14;g.fillStyle="#eaf0f5";g.fillRect(c.x-w/2,c.y-46,w,20);g.fillStyle="#0b0f14";g.textAlign="center";g.fillText(tx,c.x,c.y-32);g.textAlign="left"});
+}
+function loop(now){if(animStop||!document.body.contains(cv))return;step(now);draw();animId=requestAnimationFrame(loop)}
+host.querySelector("#bMeet").onclick=()=>{meet=performance.now()+9000;ch.forEach(c=>plan(c,performance.now()))};
+host.querySelector("#bTour").onclick=()=>{tour={t:0,s:[R.toplanti,R.iskele,R.karakol,R.sanat,R.test,R.online]}};
+host.querySelector("#bReset").onclick=()=>{tour=null;cam.tx=0;cam.ty=0;cam.tz=1};
+animStop=false;cancelAnimationFrame(animId);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){draw()}else animId=requestAnimationFrame(loop)}
+const tb=document.getElementById("tabs"),vw=document.getElementById("view");
+function show(k){animStop=true;cancelAnimationFrame(animId);[...tb.children].forEach(b=>b.setAttribute("aria-selected",b.textContent==k));if(k=="Canlı ofis"){vw.innerHTML="";officeAnim(vw)}else vw.innerHTML=tabs[k]()}
+let loaded3d=false;
+Object.keys(tabs).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.setAttribute("role","tab");b.setAttribute("aria-selected","false");b.onclick=()=>{loaded3d=true;show(k)};tb.appendChild(b)});
+/* 3B ofis ağır: bölüm görününce yükle */
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!loaded3d){loaded3d=true;show("3B ofis");o.disconnect()}},{rootMargin:"300px"}).observe(document.getElementById("studyo"));
+[...tb.children][0].setAttribute("aria-selected","true");
+
+/* ---------- etkileşim ---------- */
+const nav=document.getElementById("nav"),menu=document.getElementById("menu"),burger=document.getElementById("burger");
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+burger.onclick=()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Menüyü kapat":"Menüyü aç")};
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>{menu.classList.remove("open");burger.setAttribute("aria-expanded","false")});
+const col=document.getElementById("collage");
+function onScroll(){const y=scrollY;nav.classList.toggle("solid",y>40);if(!rm&&y<innerHeight)col.style.translate="0 "+(y*.18)+"px"}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* aktif menü */
+const links=[...menu.querySelectorAll("a")];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["oyunlar","gelisim","haberler","studyo","ekip","ilerleme"].forEach(id=>spy.observe(document.getElementById(id)));
+/* sayaç */
+function count(el){const to=+el.dataset.count;if(rm||to==0){el.textContent=to;return}const t0=performance.now(),d=1400;(function f(t){const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const t=e.target;
+ if(t.classList.contains("rv"))t.classList.add("in");
+ t.querySelectorAll("[data-count]").forEach(count);if(t.dataset.count!==undefined)count(t);
+ t.querySelectorAll(".meter i").forEach(m=>m.style.width=m.dataset.w+"%")}),{threshold:.15});
+document.querySelectorAll(".rv,.counters,.bigc").forEach(el=>io.observe(el));
+/* ışıklı kutu */
+const lb=document.getElementById("lb"),li=lb.querySelector("img"),lp=lb.querySelector("p");let cur=0,lastFocus=null;
+function open(i){lastFocus=document.activeElement;cur=i;li.src=shots[i][0];li.alt=shots[i][1];lp.textContent=shots[i][1]+" ("+(i+1)+"/"+shots.length+")";lb.classList.add("open");document.getElementById("lbc").focus()}
+function close(){lb.classList.remove("open");if(lastFocus)lastFocus.focus()}
+function go(d){open((cur+d+shots.length)%shots.length)}
+document.querySelectorAll("[data-i]").forEach(b=>b.addEventListener("click",()=>open(+b.dataset.i)));
+document.getElementById("lbc").onclick=close;document.getElementById("lbp").onclick=()=>go(-1);document.getElementById("lbn").onclick=()=>go(1);li.onclick=close;
+lb.addEventListener("click",e=>{if(e.target==lb)close()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key=="Escape")close();if(e.key=="ArrowLeft")go(-1);if(e.key=="ArrowRight")go(1);if(e.key=="Tab"){const f=[...lb.querySelectorAll("button")];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+</script>
+</body>
+</html>
