@@ -74,7 +74,8 @@ h2{font-size:clamp(34px,5.6vw,76px);line-height:1;letter-spacing:-.03em;margin:1
 .hero-shot:hover img{transform:scale(1.04)}
 /* gallery */
 .phones{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:28px 0}.phones button{padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);cursor:zoom-in;color:var(--ink);position:relative;transition:transform .25s,border-color .25s}.phones button:hover{transform:translateY(-6px);border-color:var(--acc)}.phones img{width:100%;height:auto;aspect-ratio:9/20;object-fit:cover}.phones span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;font-size:13px;font-weight:600;background:linear-gradient(transparent,#0b0f14ee);text-align:left}
-@media(max-width:1000px){.phones{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.phones{grid-template-columns:repeat(2,1fr);gap:10px}.phones span{font-size:12px}}
+.phones.k12{grid-template-columns:repeat(4,1fr)}.phones.k12 img{aspect-ratio:720/794}
+@media(max-width:1000px){.phones,.phones.k12{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.phones,.phones.k12{grid-template-columns:repeat(2,1fr);gap:10px}.phones span{font-size:12px}}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:64px}
 .gal button{position:relative;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;color:var(--ink);text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s}
 .gal button:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 18px 40px #0009}
@@ -252,7 +253,7 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <h2 class="rv">İhale al, şantiyeyi büyüt, parayı topla.</h2>
 <p class="lead rv">Müteahhit çekirdek döngüsü yazıldı ve birleşti (K12): ihale panosu, altı aşamalı şantiye, işçi ve makine, şirket seviyesi ve itibar. Asayiş bağı (K12b) semt güvenliğini ihale ödemesine bağlar: güvenli semt %15'e kadar fazla, güvensiz %25'e kadar az öder; hırsızlık olur, güvenlikçi kaybı yarıya indirir. Aşağıdaki kareler müteahhit arayüzünden (K12 arayüzü, PR 87) gerçek Unity ekran görüntüleridir.</p>
 <div class="badges"><span class="badge t">Çekirdek birleşti</span><span class="badge t">Asayiş bağı birleşti</span><span class="badge w">Arayüz: hazır, onay bekliyor (PR 87)</span><span class="badge">İnsan oynamadı</span></div>
-<div class="phones" style="grid-template-columns:repeat(4,1fr)">
+<div class="phones k12">
 <button data-i="18"><img src="k12-ihale.jpg" alt="Müteahhit ihale panosu: iş seçeneklerinin kazanç, maliyet ve risk bilgisi" loading="lazy" width="720" height="794"><span>İhale panosu</span></button>
 <button data-i="19"><img src="k12-hafriyat.jpg" alt="Şantiye hafriyat aşaması" loading="lazy" width="720" height="794"><span>Şantiye: hafriyat</span></button>
 <button data-i="20"><img src="k12-asama3.jpg" alt="Şantiye aşama 3 altı: kaba yapı" loading="lazy" width="720" height="794"><span>Aşama 3/6: kaba yapı</span></button>
