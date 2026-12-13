@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanal stüdyo</title>
-<meta name="claude:search" content="Bir oyun ekibinin ayrıntılı 3D sanal ofisi: on bir ekip üyesi masalarında oyun motoru, kod ve tasarım ekranlarında çalışıyor, komşusuyla sohbet ediyor, kahve molasına gidiyor, toplantıda konuşuyor. Işık saate göre gündüzden geceye döner, sinematik kamera turu var. Altında kimin ne üzerinde çalıştığı, günün takvimi ve tek oyunun (Trowel City; Asayiş sistemi planlanan) durumu var. 3D ofis simülasyonu, takım panosu.">
+<meta name="claude:search" content="Bir oyun ekibinin ayrıntılı 3D sanal ofisi: on bir ekip üyesi masalarında oyun motoru, kod ve tasarım ekranlarında çalışıyor, komşusuyla sohbet ediyor, kahve molasına gidiyor, toplantıda konuşuyor. Işık saate göre gündüzden geceye döner, sinematik kamera turu var. Altında kimin ne üzerinde çalıştığı, günün takvimi ve tek oyunun (Trowel City; Asayiş sistemi bitti) durumu var. 3D ofis simülasyonu, takım panosu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -127,8 +127,8 @@ h3{font-size:22px}
       <div class="gb">
         <h3>Trowel City</h3>
         <p>Tek oyunumuz: şehir kurma ve müteahhitlik. Yol çizilir, bölge boyanır, hizmet kurulur, bütçe dengelenir.</p>
-        <div class="stats"><div class="stat"><b>7/12</b><span>kilometre taşı</span></div><div class="stat"><b>339</b><span>birim testi</span></div><div class="stat"><b>30</b><span>oyun içi test</span></div></div>
-        <div><b>Sıradaki işler</b><ol class="next"><li>K8 mobil arayüz ve dokunma (çalışıyor)</li><li>K9 Android performans, K10 görsel kimlik, K10b ses (bekliyor)</li><li>Gerçek oyuncu denemesi (yapılmadı)</li></ol></div>
+        <div class="stats"><div class="stat"><b>11/12</b><span>kilometre taşı</span></div><div class="stat"><b>434</b><span>birim testi</span></div><div class="stat"><b>57</b><span>oyun içi test</span></div></div>
+        <div><b>Sıradaki işler</b><ol class="next"><li>K10 görsel kimlik (çalışıyor)</li><li>Telefonda deneme, dil gözden geçirme (bekliyor)</li><li>Gerçek oyuncu denemesi (yapılmadı)</li></ol></div>
         <div class="ver">Son sürüm: masaüstünde</div>
       </div>
     </article>
@@ -147,7 +147,7 @@ h3{font-size:22px}
       </svg>
       <div class="gb">
         <h3>Asayiş (planlanan)</h3>
-        <p>Ayrı bir oyun değil: karakol, suç ve güvenlik oranı, devriye kapsamı ve polis kadrosu Trowel City'nın içinde bir sistem olacak (K11). Henüz yazılmadı.</p>
+        <p>Ayrı bir oyun değil: karakol, suç ve güvenlik oranı, devriye kapsamı ve polis kadrosu Trowel City'nin içinde bir sistem (K11, bitti; insan oynamadı).</p>
         <div class="stats"><div class="stat"><b>0/1</b><span>kilometre taşı</span></div></div>
         <div><b>Sıradaki işler</b><ol class="next"><li>K11 Asayiş: karakol ve devriye kapsamı</li><li>Suç ve güvenlik oranı</li><li>Polis kadrosu</li></ol></div>
         <div class="ver">Son sürüm: masaüstünde</div>
@@ -167,7 +167,7 @@ h3{font-size:22px}
 const team=[
  {id:"deniz",n:"Deniz",r:"Proje yönetimi",c:"#e4572e",h:"#3b2418",s:"#e8b896",pt:"Planı yürütüyor, PR birleştiriyor, siteyi güncelliyor",hs:"short",top:"blazer",jk:"#2b2f3a",gl:1,scr:["kanban","doc"],t:"Plan, görev dağıtımı, PR birleştirme, KPI güncellemesi"},
  {id:"ece",n:"Ece",r:"Oyun tasarımı",c:"#9b5de5",h:"#1c1c1c",s:"#f1c9a6",pt:"Cities tasarım ve mimari teslim edildi (PR 41)",hs:"long",top:"sweater",scr:["doc","gbuild"],t:"Cities tasarım ve mimari (PR 41); Asayiş tasarımı planlanan"},
- {id:"mert",n:"Mert",r:"Unity geliştirme",c:"#2f6fd0",h:"#5a3a22",s:"#d9a47e",pt:"K1-K7 Unity testi ve entegrasyon",hs:"short",top:"hoodie",bd:1,hp:1,scr:["unity","codecs"],t:"K8 mobil arayüz ve dokunma çalışıyor"},
+ {id:"mert",n:"Mert",r:"Unity geliştirme",c:"#2f6fd0",h:"#5a3a22",s:"#d9a47e",pt:"K1-K9, K11 Unity testi ve entegrasyon",hs:"short",top:"hoodie",bd:1,hp:1,scr:["unity","codecs"],t:"K8 mobil arayüz ve dokunma çalışıyor"},
  {id:"kaan",n:"Kaan",r:"Online altyapı planı",c:"#1f9e89",h:"#1c1c1c",s:"#c98e68",pt:"Online ve ödeme planı; sunucu yok, sahip onayı bekler",hs:"buzz",top:"tee",gl:1,scr:["codets","cloud"],t:"Beklemede"},
  {id:"selin",n:"Selin",r:"Arayüz tasarımı",c:"#f15bb5",h:"#8a4b2a",s:"#f3cfb3",pt:"Sıradaki: ekranları sadeleştirme",hs:"pony",top:"tee",gl:1,scr:["figma","gpolice"],t:"Stüdyo sitesinin arayüzü"},
  {id:"aras",n:"Aras",r:"Sanat",c:"#f08a24",h:"#2b2b2b",s:"#e0ad88",pt:"Stüdyo sitesinin görsel yönü",hs:"curly",top:"tee",bd:1,scr:["art","gbuild"],t:"Site görselleri ve görsel kimlik (K10) hazırlığı"},
@@ -337,7 +337,7 @@ const D={
   for(let k=0;k<4;k++){const X=60+k*90,Y=80+((k*71)%180),on=(t*1.5+k)%4<3;if(on){x.fillStyle='rgba(255,77,77,.25)';x.beginPath();x.arc(X,Y,14+Math.sin(t*5+k)*4,0,7);x.fill();x.fillStyle='#ff4d4d';x.beginPath();x.arc(X,Y,6,0,7);x.fill();x.fillStyle='#fff';F(x,10,'bold');x.fillText('!',X-2,Y+4)}}
   x.fillStyle='#f4f6fb';x.fillRect(396,24,116,296);F(x,12,'bold');x.fillStyle='#1f1712';x.fillText('Açık vakalar',404,44);
   ['Hırsızlık','Kayıp kedi','Trafik','Gürültü','Dolandırıcılık','Kavga'].forEach((c,i)=>{const sel=i===((t*.4)|0)%6;x.fillStyle=sel?'#ffd23f':'#ffffff';rr(x,402,54+i*42,104,36,5);x.fillStyle=['#e4572e','#3aa655','#2f6fd0','#9b5de5','#e4572e','#f08a24'][i];x.fillRect(402,54+i*42,4,36);x.fillStyle='#1f1712';F(x,11,'bold');x.fillText(c,412,70+i*42);F(x,10);x.fillStyle='#6d5f55';x.fillText('Memur: '+(1+(i*3)%4),412,84+i*42)});
-  x.fillStyle='rgba(16,20,34,.85)';x.fillRect(0,0,396,24);F(x,12,'bold');x.fillStyle='#fff';x.fillText('Asayiş (planlanan)',10,16);x.fillStyle='#ffd23f';x.fillText('Taslak çizim, henüz yazılmadı',150,16)},
+  x.fillStyle='rgba(16,20,34,.85)';x.fillRect(0,0,396,24);F(x,12,'bold');x.fillStyle='#fff';x.fillText('Asayiş (K11)',10,16);x.fillStyle='#ffd23f';x.fillText('Taslak çizim',150,16)},
  unity(x,t){x.fillStyle='#383838';x.fillRect(0,0,512,320);x.fillStyle='#282828';x.fillRect(0,0,512,22);x.fillStyle='#4a4a4a';rr(x,228,4,18,14,2);rr(x,248,4,18,14,2);x.fillStyle=(t%12)<6?'#2f6fd0':'#4a4a4a';rr(x,208,4,18,14,2);x.fillStyle='#ddd';x.beginPath();x.moveTo(214,7);x.lineTo(221,11);x.lineTo(214,15);x.fill();
   F(x,10,'bold');x.fillStyle='#ccc';x.fillText('Hierarchy',6,36);F(x,10);['Main Camera','Directional Light','Town','  Bolge_3','  Yapilar (20)','    Iskele_08','  Yollar','UI Canvas','GameManager','BuildingPlacer'].forEach((s,i)=>{if(i===5){x.fillStyle='#2c5d87';x.fillRect(0,42+i*15,104,15)}x.fillStyle='#d6d6d6';x.fillText(s,6,53+i*15)});
   x.fillStyle='#232323';x.fillRect(104,22,1,210);x.save();x.beginPath();x.rect(105,22,295,210);x.clip();const g=x.createLinearGradient(0,22,0,232);g.addColorStop(0,'#7aa9cf');g.addColorStop(1,'#c9dbe8');x.fillStyle=g;x.fillRect(105,22,295,210);town(x,t,252,80,17,7);
@@ -369,7 +369,7 @@ const D={
   for(let i=0;i<7;i++){x.fillStyle='#e3e3e3';x.fillRect(28+i*78,22,1,298)}const sc=((t*.8)|0)%6,sr=((t*.5)|0)%8;x.strokeStyle='#1d6f42';x.lineWidth=2;x.strokeRect(29+sc*78,41+sr*20,77,19);x.lineWidth=1;
   x.fillStyle='#fff';x.strokeStyle='#ccc';x.fillRect(300,212,200,100);x.strokeRect(300,212,200,100);for(let i=0;i<6;i++){const h=20+Math.abs(Math.sin(i+t*.3))*60;x.fillStyle='#1d6f42';x.fillRect(314+i*30,302-h,18,h)}},
  kanban(x,t){x.fillStyle='#f4f5f7';x.fillRect(0,0,512,320);x.fillStyle='#22315c';x.fillRect(0,0,512,24);F(x,12,'bold');x.fillStyle='#fff';x.fillText('Stüdyo panosu · Hafta 50',10,17);
-  const cols=['Yapılacak','Yapılıyor','Testte','Bitti'],cards=[['Asayiş (K11)','Android ölçüm (K9)','Ses (K10b)'],['Mobil arayüz (K8)','Dokunmatik yol','Panel düzeni'],['Kayıt sistemi'],['K1-K7 kilometre taşları']];
+  const cols=['Yapılacak','Yapılıyor','Testte','Bitti'],cards=[['Telefonda deneme','Dil gözden geçirme'],['K10 görsel kimlik'],['Ses dinleme'],['K1-K9, K10b, K11']];
   cols.forEach((c,i)=>{x.fillStyle='#ebecf0';rr(x,8+i*126,32,118,282,6);x.fillStyle='#44546f';F(x,11,'bold');x.fillText(c+' ('+cards[i].length+')',16+i*126,50);
    cards[i].forEach((d,j)=>{x.fillStyle='#fff';rr(x,14+i*126,58+j*54,106,46,5);x.fillStyle=['#e4572e','#2f6fd0','#3aa655','#9b5de5'][j%4];x.fillRect(14+i*126,58+j*54,106,4);x.fillStyle='#172b4d';F(x,10,'bold');x.fillText(d,20+i*126,78+j*54);F(x,9);x.fillStyle='#6b778c';x.fillText(['İskele','Foghorn'][(i+j)%2],20+i*126,94+j*54)})});
   const p=(t*.25)%1,mx=14+126+p*126*1.0,my=58+3*54;x.globalAlpha=.95;x.fillStyle='#fff';rr(x,mx,my,106,46,5);x.fillStyle='#f08a24';x.fillRect(mx,my,106,4);x.fillStyle='#172b4d';F(x,10,'bold');x.fillText('Gün sonu raporu',mx+6,my+20);x.globalAlpha=1},
@@ -406,7 +406,7 @@ const PIX=(()=>{const g=[];for(let j=0;j<24;j++){g[j]=[];for(let i=0;i<32;i++){l
 const pix=(i,j)=>PIX[j][i];
 const drawTV=()=>{const x=SC.tv.getContext('2d');x.fillStyle='#10131a';x.fillRect(0,0,768,432);x.fillStyle='#ffd23f';F(x,34,'bold');x.fillText(meetNow?meetNow.n:'Toplantı odası',32,62);
  F(x,20);x.fillStyle='#9aa6c2';x.fillText(meetNow?'Gündem':'Sıradaki toplantı takvimde',32,96);
- F(x,22);x.fillStyle='#fff';['Trowel City: tek oyun','K1-K7 bitti, 7/12','339 birim, 30 oyun içi test','Asayiş (K11): planlanan'].forEach((s,i)=>x.fillText('•  '+s,32,146+i*40));
+ F(x,22);x.fillStyle='#fff';['Trowel City: tek oyun','K1-K9, K10b, K11 bitti, 11/12','434 birim, 57 oyun içi test','K10 görsel kimlik: çalışıyor'].forEach((s,i)=>x.fillText('•  '+s,32,146+i*40));
  x.drawImage(SC[((clock/8)|0)%2?'gpolice':'gbuild'],448,240,288,180);x.strokeStyle='#fff';x.strokeRect(448,240,288,180);S.tv.needsUpdate=true};
 SCN.forEach(k=>D[k](SC[k].getContext('2d'),0));
 
@@ -478,7 +478,7 @@ drawClock();{const m=new T.Mesh(new T.CircleGeometry(.32,40),new T.MeshStandardM
 /* posters */
 const poster=(tt,col,z,k)=>{const c=canv(320,440),x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,320,440);x.drawImage(SC[k],20,80,280,175);x.fillStyle='#fff';F(x,36,'bold');x.fillText(tt[0],20,56);x.fillText(tt[1],20,310);F(x,20);x.fillText(tt[2],20,350);x.fillStyle='rgba(255,255,255,.5)';F(x,14);x.fillText('Stüdyo · 2026',20,410);
  const g=new T.Group();g.position.set(-9.99,1.6,z);g.rotation.y=PI/2;ST.add(g);box(1.3,1.74,.03,'#1b1c21',0,0,0,g);plane(1.2,1.64,tm(ctex(c),.5),0,0,.02,0,g)};
-D.gbuild(SC.gbuild.getContext('2d'),20);poster(['İskele','Kasabası','İnşaat oyunu'],'#1f1712',-3.2,'gbuild');D.gpolice(SC.gpolice.getContext('2d'),20);poster(['Asayiş','(planlanan)','Trowel City içinde'],'#22315c',-1.4,'gpolice');
+D.gbuild(SC.gbuild.getContext('2d'),20);poster(['İskele','Kasabası','İnşaat oyunu'],'#1f1712',-3.2,'gbuild');D.gpolice(SC.gpolice.getContext('2d'),20);poster(['Asayiş','(bitti)','Trowel City içinde'],'#22315c',-1.4,'gpolice');
 /* kitchen */
 {box(.66,.88,2.4,'#f4f2ee',-9.62,.44,6.0,null,'plastic');box(.7,.04,2.44,'#2b2d35',-9.6,.9,6.0,null,'gloss');for(let i=0;i<4;i++)box(.01,.8,.56,'#d8d4cc',-9.285,.45,5.1+i*.6);
  box(.4,.7,2.4,'#f4f2ee',-9.78,1.95,6.0,null,'plastic');box(.03,.02,.5,'#9aa0aa',-9.57,.65,5.4,null,'metal');

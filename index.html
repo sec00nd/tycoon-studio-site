@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tycoon Stüdyosu | Tek oyun: Trowel City</title>
-<meta name="description" content="Tycoon Stüdyosu: yapay zeka ajan ekibiyle geliştirilen tek oyunumuz, şehir kurma oyunu Trowel City. Karakol ve asayiş (polis) mekaniği aynı oyuna katılacak (planlanan).">
-<meta name="claude:search" content="Oyun stüdyosu sitesi: Trowel City (tek oyun: şehir kurma, geliştirmede, oynanabilir önizleme; Asayiş planlanan), gelişim günlüğü, 3B ve 2B sanal ofis, organizasyon şeması, ilerleme ve KPI. Koyu tema, turkuaz ve turuncu vurgu.">
+<meta name="description" content="Tycoon Stüdyosu: yapay zeka ajan ekibiyle geliştirilen tek oyunumuz, şehir kurma oyunu Trowel City. Karakol ve asayiş (polis) sistemi (K11) oyunda; telefon arayüzü ve ilk 10 dakika eğitimi de var.">
+<meta name="claude:search" content="Oyun stüdyosu sitesi: Trowel City (tek oyun: şehir kurma, geliştirmede, oynanabilir önizleme; Asayiş K11 bitti; insan oynamadı, telefonda denenmedi), gelişim günlüğü, 3B ve 2B sanal ofis, organizasyon şeması, ilerleme ve KPI. Koyu tema, turkuaz ve turuncu vurgu.">
 <style>
 :root{--bg:#0b0f14;--bg2:#10161d;--card:#141c25;--line:#ffffff1a;--ink:#eaf0f5;--mute:#a1afbc;--acc:#26d0c4;--warm:#ff9f43;--ok:#5fd38d;--busy:#ff9f43;--idle:#8696a5;--r:18px;--nav:68px}
 *{box-sizing:border-box}
@@ -73,6 +73,8 @@ h2{font-size:clamp(34px,5.6vw,76px);line-height:1;letter-spacing:-.03em;margin:1
 .hero-shot img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
 .hero-shot:hover img{transform:scale(1.04)}
 /* gallery */
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:28px 0}.phones button{padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);cursor:zoom-in;color:var(--ink);position:relative;transition:transform .25s,border-color .25s}.phones button:hover{transform:translateY(-6px);border-color:var(--acc)}.phones img{width:100%;height:auto;aspect-ratio:9/20;object-fit:cover}.phones span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;font-size:13px;font-weight:600;background:linear-gradient(transparent,#0b0f14ee);text-align:left}
+@media(max-width:1000px){.phones{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.phones{grid-template-columns:repeat(2,1fr);gap:10px}.phones span{font-size:12px}}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:64px}
 .gal button{position:relative;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;color:var(--ink);text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s}
 .gal button:hover{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 18px 40px #0009}
@@ -177,7 +179,7 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <a class="skip" href="#oyunlar">İçeriğe geç</a>
 <header class="nav" id="nav"><div class="wrap">
 <a class="brand" href="#top" aria-label="Tycoon Stüdyosu, başa dön"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="#26d0c4" stroke-width="2.4"/><path d="M8 22V12l8-5 8 5v10" fill="none" stroke="#26d0c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 22v-6h8v6" fill="#ff9f43"/></svg>Tycoon Stüdyosu</a>
-<nav class="menu" id="menu" aria-label="Ana menü"><a href="#oyunlar">Oyun</a><a href="#gelisim">Gelişim</a><a href="#haberler">Haberler</a><a href="#studyo">Stüdyo</a><a href="#ekip">Ekip</a><a href="#ilerleme">İlerleme</a></nav>
+<nav class="menu" id="menu" aria-label="Ana menü"><a href="#oyunlar">Oyun</a><a href="#telefon">Telefon</a><a href="#gelisim">Gelişim</a><a href="#haberler">Haberler</a><a href="#studyo">Stüdyo</a><a href="#ekip">Ekip</a><a href="#ilerleme">İlerleme</a></nav>
 <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">☰</button>
 </div></header>
 
@@ -190,7 +192,7 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <div class="wrap"><div class="in">
 <span class="eyebrow"><i></i>Bağımsız oyun stüdyosu</span>
 <h1>Bir şehir <em>kurar</em>, tek oyun yaparız.</h1>
-<p class="sub">Yol çiz, bölge boya, hizmet kur, bütçeyi dengele. Tek oyunumuz Trowel City, şehir kurma türünde ve şu an geliştirmede; karakol ve asayiş (polis) de bu oyunun içinde olacak (planlanan). Onu yapan ekibin tamamı yapay zeka ajanlarından oluşuyor.</p>
+<p class="sub">Yol çiz, bölge boya, hizmet kur, bütçeyi dengele. Tek oyunumuz Trowel City, şehir kurma türünde ve şu an geliştirmede; karakol ve asayiş (polis) sistemi de bu oyunun içinde (K11, bitti). Telefon için dikey arayüzü ve 6 adımlık ilk 10 dakika eğitimi de var; ama hiçbir insan oynamadı ve telefonda denenmedi. Onu yapan ekibin tamamı yapay zeka ajanlarından oluşuyor.</p>
 <div class="btns"><a class="btn p" href="#oyunlar">Oyuna göz at</a><a class="btn s" href="#studyo">Stüdyoyu gez</a><a class="btn s" href="#ilerleme">İlerlemeyi gör</a></div>
 <p class="heronote">Durum: geliştirmede. Henüz bir insan oyunu oynamadı, telefonda denenmedi. Bu sayfadaki sayılar depodaki kayıtlardan alınmıştır.</p>
 </div></div><div class="scrollcue" aria-hidden="true">Kaydır</div></section>
@@ -199,15 +201,15 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <div class="kicker rv">Tek oyun</div>
 <h2 class="rv">Trowel City</h2>
 <div class="feature">
-<div class="rv"><div class="badges"><span class="badge w">Geliştirmede</span><span class="badge t">Oynanabilir önizleme (Windows)</span><span class="badge">Telefonda denenmedi</span></div>
+<div class="rv"><div class="badges"><span class="badge w">Geliştirmede</span><span class="badge t">Oynanabilir önizleme (Windows)</span><span class="badge">Telefonda denenmedi</span><span class="badge">İnsan oynamadı</span></div>
 <h3>Küçük bir iskelede başla, şehre dönüştür.</h3>
 <p>Şehir kurma ve müteahhitlik bir arada: yolları çizersin, yola bitişik bölgeyi konut, ticaret ya da sanayi olarak boyarsın, binalar kendiliğinden yükselir. Bütçeni yönetir, hizmetleri kurar, trafiği izler, kendi parsellerinde inşaat yapıp ihale ve müşteri siparişlerini alırsın.</p>
 <div class="counters" id="gcount">
-<div class="counter"><b data-count="7">0</b><span>kilometre taşı bitti</span></div>
-<div class="counter"><b data-count="339">0</b><span>birim testi geçti</span></div>
-<div class="counter"><b data-count="30">0</b><span>oyun içi test geçti</span></div></div>
-<p class="fine">Sayılar ProjectManagement/kpi.md, 12 Aralık 2026. Hiçbir kilometre taşı bir insan tarafından oynanmadı. Ekonomi dengesi yer tutucudur.</p></div>
-<div class="rv d1"><button class="hero-shot" data-i="7" aria-label="Ekran görüntüsünü büyüt: şehir genel görünümü"><img src="is-sehir.png" alt="Trowel City: yollar, konut ve ticaret bölgeleri ile alt araç çubuğu" width="1101" height="506"></button><p class="fine" style="margin-top:10px">Gerçek Unity ekran görüntüsü, geliştirme sürümü (Cities tarzı dönüşüm, 12 Aralık).</p></div>
+<div class="counter"><b data-count="11">0</b><span>kilometre taşı bitti (12 içinde)</span></div>
+<div class="counter"><b data-count="434">0</b><span>birim testi geçti</span></div>
+<div class="counter"><b data-count="57">0</b><span>oyun içi test geçti</span></div></div>
+<p class="fine">Sayılar ProjectManagement/kpi.md, 13 Aralık 2026. Hiçbir kilometre taşı bir insan tarafından oynanmadı. Ekonomi dengesi yer tutucudur.</p></div>
+<div class="rv d1"><button class="hero-shot" data-i="7" aria-label="Ekran görüntüsünü büyüt: şehir genel görünümü"><img src="is-sehir.png" alt="Trowel City: yollar, konut ve ticaret bölgeleri ile alt araç çubuğu" width="1101" height="506"></button><p class="fine" style="margin-top:10px">Gerçek Unity ekran görüntüsü, geliştirme sürümü (Cities tarzı dönüşüm, 13 Aralık).</p></div>
 </div>
 
 <div class="gal" id="gal">
@@ -219,6 +221,10 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <button data-i="5"><img src="is-trafik.png" alt="Trafik katmanı" loading="lazy"><span>Trafik katmanı</span></button>
 <button data-i="6"><img src="is-mutluluk.png" alt="Mutluluk katmanı" loading="lazy"><span>Mutluluk katmanı</span></button>
 <button data-i="8"><img src="is-ihale.png" alt="Siparişler ve ihaleler paneli" loading="lazy"><span>Müteahhit: siparişler ve ihaleler</span></button>
+<button data-i="9"><img src="k11-suc-katmani.png" alt="Suç ısı katmanı" loading="lazy"><span>Asayiş: suç katmanı</span></button>
+<button data-i="10"><img src="k11-karakol.png" alt="Karakol ve 3 memur" loading="lazy"><span>Asayiş: karakol ve memurlar</span></button>
+<button data-i="11"><img src="k11-asayis.png" alt="Asayiş istatistikleri" loading="lazy"><span>Asayiş: istatistikler</span></button>
+<button data-i="12"><img src="para-eur.png" alt="Bütçe paneli euro ile" loading="lazy"><span>Para birimi: 150 birim (euro)</span></button>
 </div>
 
 <div class="strips">
@@ -229,24 +235,43 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <div class="strip rv d1"><div class="n">K5</div><h4>Trafik</h4><p>Araçlar yolda görünür, trafik katmanı ve sıkışıklık uyarısı vardır.</p></div>
 <div class="strip rv d2"><div class="n">K6</div><h4>Müteahhit</h4><p>Parsel, inşaat, sat ya da kirala; belediye ihaleleri ve müşteri siparişleri.</p></div>
 <div class="strip rv"><div class="n">K7</div><h4>Kayıt</h4><p>Yeni kayıt biçimi ve eski kayıtların yeni biçime göçü.</p></div>
-<div class="strip plan rv d1"><div class="n">K11 · PLANLANAN</div><h4>Asayiş</h4><p>Karakol, suç ve güvenlik oranı, devriye kapsamı ve polis kadrosu şehrin içinde bir sistem olacak. Henüz yazılmadı; bekliyor.</p></div>
+<div class="strip rv"><div class="n">K8</div><h4>Mobil arayüz</h4><p>Dikey ekran, büyük dokunma hedefleri, güvenli alan ve alt sayfalar. Telefonda denenmedi.</p></div>
+<div class="strip rv d1"><div class="n">K9</div><h4>Android performans</h4><p>Trafik dilimleme ve kalite profili. Editörde ölçüldü: trafik en kötü tick 113,6 ms'den 3,5 ms'ye indi. Android'de ölçülmedi.</p></div>
+<div class="strip rv d2"><div class="n">K10b</div><h4>Ses</h4><p>Kod ile sentezlenen şehir sesi ve müzik. Henüz kimse dinlemedi.</p></div>
+<div class="strip rv"><div class="n">K11</div><h4>Asayiş</h4><p>Karakol, memur kadrosu, suç ısı katmanı, olay bildirimi ve maaş gideri. Bitti; insan oynamadı.</p></div>
+<div class="strip rv d1"><div class="n">EK</div><h4>Para birimi</h4><p>150 para birimi, tek biçimleyici, aramalı seçici.</p></div>
+<div class="strip rv d2"><div class="n">EK</div><h4>İlk 10 dakika</h4><p>6 adımlık kılavuzlu eğitim: yol, konut, ticaret, elektrik ve su, hızlandırma, bütçe.</p></div>
+<div class="strip plan rv"><div class="n">K10 · ÇALIŞIYOR</div><h4>Görsel kimlik</h4><p>Blender'da 24 model hazır, oyuna alınıyor. Bitmedi, bitmiş sayılmıyor; görseller hâlâ yer tutucu stilde.</p></div>
 </div>
-<p class="honest rv"><b>Dürüst not.</b> Bu bölümdeki her şey geliştirme sürümüdür. Görseller yer tutucu stildedir (görsel kimlik işi K10'da bekliyor), ses yoktur (K10b bekliyor), Android sürümü denenmedi (K8 ve K9 sürüyor veya bekliyor), Asayiş sistemi henüz yazılmadı (K11 bekliyor). Hiçbir insan oyunu oynamadı; denge ölçümü kısmidir.</p>
+<p class="honest rv"><b>Dürüst not.</b> Bu bölümdeki her şey geliştirme sürümüdür. Hiçbir insan oyunu oynamadı; telefonda denenmedi (Android derlemesi var, cihazda açılmadı). Ses kod ile üretildi ve dinlenmedi. 8 dil yapay çeviridir, gözden geçirilmedi. Görseller yer tutucu stildedir; görsel kimlik (K10) çalışıyor, bitmedi. Android performansı yalnız editörde ölçüldü. Denge ölçümü kısmidir.</p>
 
 </div></section>
 
-<section id="gelisim" class="alt"><div class="wrap">
+<section id="telefon" class="alt"><div class="wrap">
+<div class="kicker rv">Telefon için</div>
+<h2 class="rv">Dikey ekran, parmakla oynanır.</h2>
+<p class="lead rv">K8 ile arayüz 1080x2400 dikey ekran için yeniden yapıldı: alt araç çubuğu, büyük dokunma hedefleri (en küçük düğme 120 piksel), güvenli alan ve alt sayfalar. Aşağıdakiler gerçek Unity ekran görüntüleridir.</p>
+<div class="phones">
+<button data-i="13"><img src="tel-gez.png" alt="Dikey ekranda şehir görünümü ve alt araç çubuğu" loading="lazy" width="540" height="1200"><span>Gezinme ve alt çubuk</span></button>
+<button data-i="14"><img src="tel-rehber.png" alt="İlk 10 dakika eğitimi, adım 2 / 6" loading="lazy" width="540" height="1200"><span>İlk 10 dakika: adım 2/6</span></button>
+<button data-i="15"><img src="tel-butce.png" alt="Dikey ekranda belediye bütçesi" loading="lazy" width="540" height="1200"><span>Bütçe paneli</span></button>
+<button data-i="16"><img src="tel-ihale.png" alt="Dikey ekranda müteahhit ihaleleri" loading="lazy" width="540" height="1200"><span>Müteahhit: ihaleler</span></button>
+<button data-i="17"><img src="tel-ru-butce.png" alt="Rusça bütçe paneli" loading="lazy" width="540" height="1200"><span>Rusça arayüz</span></button>
+</div>
+<p class="honest rv"><b>Dürüst not.</b> Bunlar editörde 1080x2400 çözünürlükte alınmış görüntülerdir. Gerçek bir telefonda denenmedi; dokunma hissi, ısınma ve pil ölçülmedi. Rusça ve diğer 7 dil yapay çeviridir, gözden geçirilmedi.</p>
+</div></section>
+<section id="gelisim"><div class="wrap">
 <div class="kicker rv">Gelişim</div>
 <h2 class="rv">Her adım ölçülür.</h2>
 <p class="lead rv">Bir kilometre taşı "bitti" sayılmak için çekirdek ve Unity kodunun yazılması, testlerin geçmesi, ekran görüntüsüyle gözle kontrol ve develop'a birleşme gerekir. Aşağıdaki kartlar bu aşamaların kaydıdır.</p>
 <div class="counters" style="max-width:760px">
-<div class="counter rv"><b data-count="7">0</b><span>bitti (toplam 12)</span></div>
+<div class="counter rv"><b data-count="11">0</b><span>bitti (toplam 12)</span></div>
 <div class="counter rv d1"><b data-count="8">0</b><span>dil, anahtarlar eşit</span></div>
 <div class="counter rv d2"><b data-count="0">0</b><span>insan oynama ve telefon denemesi</span></div></div>
 <p class="fine rv">Diller yapay çeviridir, gözden geçirilmedi. 562 üzeri anahtar her dilde eşit.</p>
 </div></section>
 
-<section id="haberler"><div class="wrap">
+<section id="haberler" class="alt"><div class="wrap">
 <div class="kicker rv">Gelişim günlüğü</div>
 <h2 class="rv">Haberler</h2>
 <p class="lead rv">12 Aralık 2026 gününün kilometre taşları ve araç değerlendirmeleri. PR numaraları depodan alınmıştır.</p>
@@ -263,31 +288,33 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <section id="ekip"><div class="wrap">
 <div class="kicker rv">Ekip</div>
 <h2 class="rv">Organizasyon</h2>
-<p class="lead rv">24 ajan tanımı: çalışanlar ve planlananlar ayrı gösterilir. Durum, 12 Aralık itibarıyla depodaki PR ve KPI kayıtlarına dayanır.</p>
+<p class="lead rv">24 ajan tanımı: çalışanlar ve planlananlar ayrı gösterilir. Durum, 13 Aralık itibarıyla depodaki PR ve KPI kayıtlarına dayanır.</p>
 <div id="org"></div>
 </div></section>
 
 <section id="ilerleme" class="alt"><div class="wrap">
 <div class="kicker rv">İlerleme</div>
 <h2 class="rv">Sayılarla durum.</h2>
-<p class="lead rv">Kaynak: ProjectManagement/kpi.md, güncelleme 12 Aralık 2026 16:30 UTC.</p>
+<p class="lead rv">Kaynak: ProjectManagement/kpi.md, güncelleme 13 Aralık 2026.</p>
 <div class="big">
-<div class="bigc rv"><b><span data-count="58">0</span>%</b><span>kilometre taşı: 7 / 12 bitti</span><div class="meter"><i data-w="58"></i></div></div>
-<div class="bigc rv d1"><b data-count="339">0</b><span>birim testi (EditMode) geçti, 0 düşen</span></div>
-<div class="bigc rv d2"><b data-count="30">0</b><span>oyun içi test (PlayMode) geçti, 0 düşen</span></div>
+<div class="bigc rv"><b><span data-count="92">0</span>%</b><span>kilometre taşı: 11 / 12 bitti</span><div class="meter"><i data-w="92"></i></div></div>
+<div class="bigc rv d1"><b data-count="434">0</b><span>birim testi (EditMode) geçti, 0 düşen</span></div>
+<div class="bigc rv d2"><b data-count="57">0</b><span>oyun içi test (PlayMode) geçti, 0 düşen</span></div>
 <div class="bigc w rv d3"><b data-count="0">0</b><span>insan oynama ve telefonda deneme</span></div>
 </div>
 <p class="method rv"><b>Yöntem:</b> yüzde = bitmiş kilometre taşı / toplam kilometre taşı (adet sayımı, iş yükü ağırlıklı değil). "Bitti" = Core ve Unity tarafı yazıldı, EditMode ve PlayMode testleri Unity'de geçti, ekran görüntüsüyle gözle kontrol edildi, develop'a birleşti.</p>
 <div class="panel tw rv"><h3>Aşama bazlı</h3>
 <table><tr><th>Aşama</th><th>Durum</th><th>Tamamlanma</th></tr>
 <tr><td>Çekirdek şehir simülasyonu (K1-K7: yol, bölge, hizmet, bütçe, trafik, müteahhit, kayıt)</td><td>bitti, dengesi yer tutucu</td><td>7/7 = %100 (yazım); denge ölçümü kısmi</td></tr>
-<tr><td>Mobil arayüz ve dokunma (K8)</td><td>çalışıyor</td><td>0/1 = %0</td></tr>
-<tr><td>Android performans (K9)</td><td>bekliyor (trafik en kötü durumda 90 ms ölçüldü)</td><td>0/1 = %0</td></tr>
-<tr><td>Görsel kimlik (K10)</td><td>bekliyor</td><td>0/1 = %0</td></tr>
-<tr><td>Ses (K10b)</td><td>bekliyor</td><td>0/1 = %0</td></tr>
-<tr><td>Asayiş (K11: karakol, suç ve güvenlik oranı, devriye kapsamı)</td><td>bekliyor (planlanan, henüz yazılmadı)</td><td>0/1 = %0</td></tr>
+<tr><td>Mobil arayüz ve dokunma (K8)</td><td>bitti; telefonda denenmedi</td><td>1/1 = %100</td></tr>
+<tr><td>Android performans (K9)</td><td>bitti; editörde ölçüldü (trafik en kötü tick 113,6 → 3,5 ms), Android'de ölçülmedi</td><td>1/1 = %100</td></tr>
+<tr><td>Görsel kimlik (K10)</td><td>çalışıyor (Blender 24 model oyuna alınıyor); bitmiş sayılmıyor</td><td>0/1 = %0</td></tr>
+<tr><td>Ses (K10b)</td><td>bitti (kod sentezi); dinlenmedi</td><td>1/1 = %100</td></tr>
+<tr><td>Asayiş (K11: karakol, suç ve güvenlik oranı, devriye kapsamı)</td><td>bitti (karakol, memur, suç ısı katmanı); insan oynamadı</td><td>1/1 = %100</td></tr>
+<tr><td>Ek özellikler (kilometre taşı sayımına girmez): para birimi (150 birim), ilk 10 dakika eğitimi (6 adım)</td><td>bitti; insan oynamadı</td><td>sayıma girmez</td></tr>
+<tr><td>QA turu 4 (Docs/qa-bulgulari-4.md)</td><td>1 yüksek bulgu bulundu ve düzeltildi (QA4-01 kayıt/yıkım); başlangıçta 5 açık bulgu; QA4-02 (orta) ilk 10 dakika PR'ında düzeltildi, 4 açık kaldı (1 orta, 2 düşük, 1 bilgi)</td><td>yüksek açık bulgu: 0</td></tr>
 <tr><td>Yayın hazırlığı</td><td>kontrol listesi var; mağaza, hesap, sunucu ve satın alma sahibin onayını bekler</td><td>ölçülmedi</td></tr></table></div>
-<div class="panel rv" style="margin-top:16px"><h3>Tarihler</h3><p style="margin:0;color:#c3cfda"><span class="est">TAHMİN</span>Ölçülen hız: K4-K7 her biri yaklaşık 25-35 dakika (tek ajan, sınır boşken). Kalan 4 taş için tahmin: K8 12 Aralık gece, K9 12-13 Aralık, K10 ve K10b 13-14 Aralık (görsel işler tekrar gerektirir, belirsiz). Sahibin son tarihi yok. Sınır dolması ve düzeltme turları bunu uzatır. Bunlar söz değil, ölçüm bazlı tahmindir.</p></div>
+<div class="panel rv" style="margin-top:16px"><h3>Tarihler</h3><p style="margin:0;color:#c3cfda"><span class="est">TAHMİN</span>K1-K9, K10b ve K11 bitti. Kalan: K10 görsel kimlik (Blender modellerini oyuna alma, çalışıyor); bitince birleşecek. Bitiş tarihi tahminidir: 13-14 Aralık 2026 (görsel işler tekrar gerektirir, belirsiz). Sonrası: telefonda deneme (proje sahibi), 8 dilin gözden geçirmesi, içerik genişletme. Sahibin son tarihi yok. Bunlar söz değil, ölçüm bazlı tahmindir.</p></div>
 <div class="panel tw rv" style="margin-top:16px"><h3>Ajan bazlı (ölçülen PR ve token)</h3>
 <table><tr><th>Ajan</th><th>İş</th><th>Çıktı</th><th>Ölçülen token</th></tr>
 <tr><td>Ece</td><td>Cities tasarım ve mimari</td><td>PR 41</td><td>~164 bin</td></tr>
@@ -300,8 +327,9 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 <tr><td>Oya</td><td>K6 müteahhit</td><td>PR 52</td><td>~273 bin</td></tr>
 <tr><td>Kerem</td><td>K7 kayıt</td><td>PR 53</td><td>~236 bin</td></tr>
 <tr><td>Ada</td><td>token tasarrufu, araç kurulumu</td><td>PR 46, çalışıyor</td><td>~108 bin</td></tr>
-<tr><td>Cem</td><td>araç değerlendirme</td><td>PR 54</td><td>~83 bin</td></tr></table>
-<p class="fine" style="margin-top:12px">Ajan KPI'ları: birleşen PR (hedef: her dilim 1 PR), geçen test (hedef %100, eşik gevşetme yok), engelleyici QA bulgusu (hedef 0), token (kilometre taşı başına ~120-300 bin, hedef düşürmek). Ölçülmeyen: kalite puanı, oynanabilirlik. Kaynak: alt ajan raporları.</p></div>
+<tr><td>Cem</td><td>araç değerlendirme</td><td>PR 54</td><td>~83 bin</td></tr>
+<tr><td>K8-K11, para birimi, ilk 10 dakika, QA turu 4</td><td>PR 59, 67, 68, 69, 71, 72, 73</td><td>7 PR birleşti</td><td>ölçülmedi (token raporu yok)</td></tr></table>
+<p class="fine" style="margin-top:12px">Ajan KPI'ları: birleşen PR (hedef: her dilim 1 PR), geçen test (hedef %100, eşik gevşetme yok), engelleyici QA bulgusu (hedef 0), token (kilometre taşı başına ~120-300 bin, hedef düşürmek). Depoda birleşen PR toplamı: 63. Ölçülmeyen: kalite puanı, oynanabilirlik; K8 sonrası işlerin token'ı. Kaynak: alt ajan raporları.</p></div>
 </div></section>
 </main>
 
@@ -316,26 +344,33 @@ html{scroll-behavior:auto}.col{animation:none}.rv{opacity:1;transform:none;trans
 
 <script>
 /* ---------- veri ---------- */
-const shots=[["is-yollar.png","Yol çizimi: sokak, cadde ve kilitli bulvar"],["is-bolgeler.png","Bölge boyama: konut, ticaret, sanayi"],["is-yakin.png","Yakın plan: konut ve ticaret binaları"],["is-hizmet.png","Hizmet binaları"],["is-butce.png","Belediye bütçesi paneli"],["is-trafik.png","Trafik katmanı"],["is-mutluluk.png","Mutluluk katmanı"],["is-sehir.png","Şehir genel görünümü, gün 302"],["is-ihale.png","Müteahhit: siparişler ve ihaleler paneli"]];
-const D="12 Aralık 2026";
+const shots=[["is-yollar.png","Yol çizimi: sokak, cadde ve kilitli bulvar"],["is-bolgeler.png","Bölge boyama: konut, ticaret, sanayi"],["is-yakin.png","Yakın plan: konut ve ticaret binaları"],["is-hizmet.png","Hizmet binaları"],["is-butce.png","Belediye bütçesi paneli"],["is-trafik.png","Trafik katmanı"],["is-mutluluk.png","Mutluluk katmanı"],["is-sehir.png","Şehir genel görünümü, gün 302"],["is-ihale.png","Müteahhit: siparişler ve ihaleler paneli"],["k11-suc-katmani.png","Asayiş: suç ısı katmanı"],["k11-karakol.png","Asayiş: karakol ve 3 memur"],["k11-asayis.png","Asayiş: istatistikler"],["para-eur.png","Bütçe paneli, euro (150 para biriminden biri)"],["tel-gez.png","Telefon dikey ekran: gezinme ve alt çubuk (1080x2400)"],["tel-rehber.png","Telefon: ilk 10 dakika eğitimi, adım 2/6"],["tel-butce.png","Telefon: belediye bütçesi"],["tel-ihale.png","Telefon: müteahhit ihaleleri"],["tel-ru-butce.png","Telefon: Rusça bütçe paneli"]];
+const D="12 Aralık 2026",D2="13 Aralık 2026";
 const news=[
+["K8 bitti: mobil arayüz","Dikey ekran, büyük dokunma hedefleri, güvenli alan ve alt sayfalar. Telefonda denenmedi.","PR 59","Kilometre taşı",D2],
+["K9 bitti: Android performans","Trafik dilimleme ve kalite profili. Editörde ölçüldü: trafik en kötü tick 113,6 ms'den 3,5 ms'ye indi. Android'de ölçülmedi.","PR 69","Kilometre taşı",D2],
+["K11 bitti: Asayiş","Karakol, memur kadrosu, suç ısı katmanı, olay bildirimi ve maaş gideri. Hiçbir insan oynamadı.","PR 68","Kilometre taşı",D2],
+["Para birimi: 150 birim","Tek biçimleyici ve aramalı para birimi seçici.","PR 67","Özellik",D2],
+["İlk 10 dakika eğitimi","6 adımlık kılavuzlu eğitim ve başlangıç dengesi ölçümü.","PR 73","Özellik",D2],
+["K10b: ses","Kod ile sentezlenen şehir sesi ve müzik. Kimse dinlemedi; kulakla kontrol bekliyor.","PR 71","Kilometre taşı",D2],
+["QA turu 4","Uçtan uca QA, fuzz, kayıt ve çevrimdışı testleri. 1 yüksek bulgu düzeltildi, kalan açık bulgular kayıtlı. Test sayıları: 434 EditMode, 57 PlayMode.","PR 72","QA",D2],
 ["K1 bitti: yol","Yol ızgarası, yol ağı ve yol bulma. Bora çekirdeği, Defne Unity tarafını yazdı; Gizem QA incelemesinde engelleyici bulgu çıkmadı.","PR 42, 43","Kilometre taşı"],
 ["K2 bitti: bölge","Konut, ticaret ve sanayi bölgeleri ve talep göstergeleri. Levent çekirdeği yazdı.","PR 45","Kilometre taşı"],
 ["K3 bitti: hizmet","Elektrik, su, atık, güvenlik, sağlık, okul ve park hizmetleri. Levent ve Mert birlikte tamamladı.","PR 49","Kilometre taşı"],
 ["K4 bitti: bütçe","Belediye bütçesi: gelir, vergi ve bakım. Nazlı tasarladı ve yazdı.","PR 50","Kilometre taşı"],
-["K5 bitti: trafik","Araçlar, trafik katmanı ve sıkışıklık uyarısı. Bora ve Mert yaptı. En kötü durumda trafik 90 ms ölçüldü; Android performansı K9'da ele alınacak.","PR 51","Kilometre taşı"],
+["K5 bitti: trafik","Araçlar, trafik katmanı ve sıkışıklık uyarısı. Bora ve Mert yaptı. En kötü durumda trafik 90 ms ölçüldü; K9'da dilimlenerek düşürüldü.","PR 51","Kilometre taşı"],
 ["K6 bitti: müteahhit","Parsel, inşaat, sat veya kirala, belediye ihaleleri ve müşteri siparişleri. Oya tasarladı.","PR 52","Kilometre taşı"],
 ["K7 bitti: kayıt","Yeni kayıt biçimi ve eski kayıtların göçü. Kerem yaptı.","PR 53","Kilometre taşı"],
 ["Araç değerlendirmesi","Cem, geliştirme ve görsel araçların değerlendirmesini tamamladı.","PR 54","Araç"],
 ["Token tasarrufu ve araç kurulumu","Ada token tasarrufu ve araç kurulumu üzerinde çalışıyor (çalışıyor, bitmedi).","PR 46","Araç"],
-["Cities tasarımı ve mimarisi","Ece Trowel City'nın şehir kurma tasarımını ve mimarisini yazdı. Bu karar sahibin onayıyla alındı.","PR 41","Tasarım"],
-["Tek oyun: polis mekaniği Trowel City'na katılıyor","Sahibin kararıyla ayrı bir polis oyunu yok. Karakol, suç ve asayiş (devriye kapsamı), polis kadrosu Trowel City'nın içinde bir sistem olacak (K11 Asayiş). Planlanan: henüz yazılmadı.","Karar, planlanan","Karar"]];
-document.getElementById("news").innerHTML=news.map((n,i)=>`<article class="card rv d${i%3} ${n[3]!="Kilometre taşı"?"o":""}"><span class="tag">${n[3]}</span><time datetime="2026-12-12">${D}</time><h3>${n[0]}</h3><p>${n[1]}</p><small class="fine">${n[2]}</small></article>`).join("");
+["Cities tasarımı ve mimarisi","Ece Trowel City'nin şehir kurma tasarımını ve mimarisini yazdı. Bu karar sahibin onayıyla alındı.","PR 41","Tasarım"],
+["Tek oyun: polis mekaniği Trowel City'ne katılıyor","Sahibin kararıyla ayrı bir polis oyunu yok. Karakol, suç ve asayiş, polis kadrosu Trowel City'nin içinde bir sistem (K11 Asayiş, 13 Aralık'ta bitti).","Karar, K11 bitti","Karar"]];
+document.getElementById("news").innerHTML=news.map((n,i)=>`<article class="card rv d${i%3} ${n[3]!="Kilometre taşı"?"o":""}"><span class="tag">${n[3]}</span><time datetime="${n[4]?"2026-12-13":"2026-12-12"}">${n[4]||D}</time><h3>${n[0]}</h3><p>${n[1]}</p><small class="fine">${n[2]}</small></article>`).join("");
 
 /* ekip: durum ok=teslim var, busy=çalışıyor, idle=beklemede, plan=planlanan */
 const people=[
 {n:"Deniz",r:"Project Director",room:"toplanti",c:"#ffd166",s:"ok",g:"yon",t:"Plan, görev dağıtımı, PR birleştirme, KPI güncellemesi"},
-{n:"Mert",r:"Lead Unity Developer",room:"iskele",c:"#6bcB77",s:"busy",g:"yaz",t:"K1-K7 Unity testi ve entegrasyon; K8 mobil arayüz çalışıyor"},
+{n:"Mert",r:"Lead Unity Developer",room:"iskele",c:"#6bcB77",s:"busy",g:"yaz",t:"K1-K7 Unity testi ve entegrasyon; K8 mobil arayüz birleşti; K10 görsel kimlik çalışıyor"},
 {n:"Selin",r:"UI/UX Designer",room:"iskele",c:"#f78fb3",s:"busy",g:"sanat",t:"Stüdyo sitesinin arayüzü"},
 {n:"Levent",r:"City Simulation Engineer",room:"karakol",c:"#9bdc7a",s:"ok",g:"yaz",t:"K2 bölge ve K3 hizmet simülasyonu"},
 {n:"Bora",r:"Road & Traffic Engineer",room:"karakol",c:"#7dc4ff",s:"ok",g:"yaz",t:"K1 yol, K5 trafik"},
@@ -343,8 +378,8 @@ const people=[
 {n:"Aras",r:"Art Director",room:"sanat",c:"#a29bfe",s:"busy",g:"sanat",t:"Stüdyo sitesinin görsel yönü"},
 {n:"Ada",r:"Art & Tech Researcher",room:"sanat",c:"#81ecec",s:"busy",g:"tas",t:"Token tasarrufu, araç kurulumu (PR 46)"},
 {n:"Cem",r:"Game Design Researcher",room:"sanat",c:"#fab1a0",s:"ok",g:"tas",t:"Araç değerlendirmesi (PR 54)"},
-{n:"Tolga",r:"QA & Testing Engineer",room:"test",c:"#55efc4",s:"idle",g:"kal",t:"Test senaryoları, regresyon; sırada"},
-{n:"Gizem",r:"Balance & Exploit QA",room:"test",c:"#c8f7a6",s:"ok",g:"kal",t:"K1 QA: 2 inceleme, 0 engelleyici bulgu"},
+{n:"Tolga",r:"QA & Testing Engineer",room:"test",c:"#55efc4",s:"ok",g:"kal",t:"QA turu 4 (PR 72): fuzz, kayıt ve çevrimdışı testleri"},
+{n:"Gizem",r:"Balance & Exploit QA",room:"test",c:"#c8f7a6",s:"ok",g:"kal",t:"K1 QA: 2 inceleme, 0 engelleyici; QA turu 4 (PR 72)"},
 {n:"Zeynep",r:"Data Analyst",room:"test",c:"#b2bec3",s:"idle",g:"kal",t:"Analitik tasarımı yazıldı; sırada"},
 {n:"Kaan",r:"Backend & Multiplayer",room:"online",c:"#ff7675",s:"idle",g:"yaz",t:"Online ve ödeme planı; sunucu yok, sahip onayı bekler"},
 {n:"Pınar",r:"Monetization Specialist",room:"online",c:"#ffeaa7",s:"idle",g:"tas",t:"Para kazanma tasarımı; hesap yok"},
@@ -353,9 +388,9 @@ const people=[
 {n:"Kerem",r:"Save & Server Compatibility",room:null,c:"#9ad0ff",s:"ok",g:"yaz",t:"K7 kayıt (PR 53)"},
 {n:"Defne",r:"Procedural Terrain & Mesh Eng.",room:null,c:"#b6e3a0",s:"ok",g:"yaz",t:"K1 Unity (PR 43)"},
 {n:"Ilgaz",r:"Mobile Interaction Designer",room:null,c:"#d6b3ff",s:"plan",g:"sanat",t:"Dokunmatik yol çizme ve arayüz; planlanan"},
-{n:"Tuna",r:"Mobile Performance Engineer",room:null,c:"#a8e6cf",s:"plan",g:"yaz",t:"Android performans ölçümü (K9); planlanan"},
-{n:"Sena",r:"3D City Artist",room:null,c:"#ffd3a5",s:"plan",g:"sanat",t:"Şehir binaları, gece ışıkları (K10); planlanan"},
-{n:"Umut",r:"City Audio Designer",room:null,c:"#c3b1e1",s:"plan",g:"sanat",t:"Şehir sesleri (K10b); planlanan"},
+{n:"Tuna",r:"Mobile Performance Engineer",room:null,c:"#a8e6cf",s:"plan",g:"yaz",t:"K9 birleşti (editörde ölçüldü); Android ölçümü bekliyor"},
+{n:"Sena",r:"3D City Artist",room:null,c:"#ffd3a5",s:"plan",g:"sanat",t:"K10 görsel kimlik (Blender 24 model) çalışıyor"},
+{n:"Umut",r:"City Audio Designer",room:null,c:"#c3b1e1",s:"plan",g:"sanat",t:"K10b kod sentezi birleşti; dinlenmedi"},
 {n:"Selçuk",r:"Release Manager",room:null,c:"#b0c4de",s:"plan",g:"yon",t:"Yayın kontrol listesi ve sürüm düzeni; planlanan"},
 {n:"Aylin",r:"Narrative & Localization Writer",room:null,c:"#f5c6cb",s:"plan",g:"tas",t:"Metin ve 8 dilin çeviri gözden geçirmesi; planlanan"}];
 const stt={ok:"çalıştı, çıktı teslim",busy:"çalışıyor",idle:"beklemede",plan:"planlanan, henüz çalışmadı"};
@@ -374,7 +409,7 @@ const groups=[["Tasarım ve araştırma","#fdcb6e","tas"],["Yazılım ve simüla
 const card=p=>`<div class="desk" style="background:var(--bg2)"><div class="av" style="background:${p.c}">${p.n[0]}<span class="dot s-${p.s}" style="border-color:var(--bg2)"></span></div><div><b>${p.n}<span class="sp ${p.s}">${p.s=="ok"?"teslim":p.s=="busy"?"çalışıyor":p.s=="idle"?"beklemede":"planlanan"}</span></b><small>${p.r}</small><div class="t">${p.t}</div></div></div>`;
 document.getElementById("org").innerHTML=`<div class="org-top panel rv"><div class="av" style="background:#fff">E</div><b>Proje sahibi</b><small>Proje sahibi: kararlar, onaylar, para ve hesap işleri</small><div class="vline"></div><div class="av" style="background:#ffd166">D</div><b>Deniz</b><small>Project Director: plan, görev dağıtımı, PR birleştirme, rapor</small></div><div class="office" style="margin-top:14px">`
 +groups.map(g=>`<div class="panel rv" style="border-top:4px solid ${g[1]}"><h3>${g[0]}</h3>${people.filter(p=>p.g==g[2]&&p.n!="Deniz").map(card).join("")}</div>`).join("")
-+`<div class="panel rv" style="border-top:4px solid var(--warm)"><h3>Planlanan görev</h3><p style="font-size:14.5px;color:var(--mute);margin:0"><b>K11 Asayiş:</b> karakol, suç ve güvenlik oranı, devriye kapsamı, polis kadrosu. Aynı kadro yapacak; henüz atanmadı, yazılmadı.</p></div></div><div class="legend"><span><i class="dot s-ok" style="position:static;display:inline-block;vertical-align:middle"></i> çıktı teslim</span><span><i class="dot s-busy" style="position:static;display:inline-block;vertical-align:middle"></i> çalışıyor</span><span><i class="dot s-idle" style="position:static;display:inline-block;vertical-align:middle"></i> beklemede</span><span><i class="dot s-plan" style="position:static;display:inline-block;vertical-align:middle"></i> planlanan (henüz görev almadı)</span></div><p class="note">Şema depodaki ajan tanımlarına, PR ve KPI kayıtlarına dayanır (12 Aralık 2026). Ofis ve hobi görünümü kurgusaldır.</p>`;
++`<div class="panel rv" style="border-top:4px solid var(--warm)"><h3>Planlanan görev</h3><p style="font-size:14.5px;color:var(--mute);margin:0"><b>K10 Görsel kimlik:</b> Blender modellerini oyuna alma çalışıyor; bitmedi. Sonrası: telefonda deneme, dil gözden geçirme, içerik genişletme.</p></div></div><div class="legend"><span><i class="dot s-ok" style="position:static;display:inline-block;vertical-align:middle"></i> çıktı teslim</span><span><i class="dot s-busy" style="position:static;display:inline-block;vertical-align:middle"></i> çalışıyor</span><span><i class="dot s-idle" style="position:static;display:inline-block;vertical-align:middle"></i> beklemede</span><span><i class="dot s-plan" style="position:static;display:inline-block;vertical-align:middle"></i> planlanan (henüz görev almadı)</span></div><p class="note">Şema depodaki ajan tanımlarına, PR ve KPI kayıtlarına dayanır (13 Aralık 2026). Ofis ve hobi görünümü kurgusaldır.</p>`;
 
 /* stüdyo sekmeleri */
 const tabs={
@@ -438,7 +473,7 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 /* aktif menü */
 const links=[...menu.querySelectorAll("a")];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-["oyunlar","gelisim","haberler","studyo","ekip","ilerleme"].forEach(id=>spy.observe(document.getElementById(id)));
+["oyunlar","telefon","gelisim","haberler","studyo","ekip","ilerleme"].forEach(id=>spy.observe(document.getElementById(id)));
 /* sayaç */
 function count(el){const to=+el.dataset.count;if(rm||to==0){el.textContent=to;return}const t0=performance.now(),d=1400;(function f(t){const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const t=e.target;
